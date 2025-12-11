@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - University Portal</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/src/css/student-dashboard.css" />
+    <link rel="stylesheet" href="/src/css/student-profile.css" />
+</head>
+
+<body>
+    <div class="layout" id="appLayout">
+        <%- include('../partials/sidebar', { active: 'profile' }) %>
+
+        <main class="main-container" id="mainContainer">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button id="menuToggle" class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="top-right">
+                    <button id="themeToggle" class="icon-btn">
+                        <i class="fas fa-sun"></i>
+                    </button>
+
+                    <a href="/student/profile" class="profile-box">
+                        <% if (user.profilePhoto) { %>
+                            <img src="/uploads/profiles/<%= user.profilePhoto %>" 
+                                 alt="<%= user.name %>" 
+                                 class="profile-avatar" />
+                        <% } else { %>
+                            <i class="fas fa-user-circle"></i>
+                        <% } %>
+                        <span><%= user.name %></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="header-icon-wrapper">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="header-text">
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">Manage your account settings and preferences</p>
+                </div>
+            </div>
+
+            <!-- Success/Error Messages -->
+            <% if (query.success === 'updated') { %>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    Profile updated successfully!
+                </div>
+            <% } %>
+
+            <% if (query.success === 'photo') { %>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    Profile picture updated successfully!
+                </div>
+            <% } %>
+
+            <% if (query.success === 'password') { %>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    Password changed successfully!
+                </div>
+            <% } %>
+
+            <% if (query.error === 'password') { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Current password is incorrect!
+                </div>
+            <% } %>
+
+            <% if (query.error === 'photo') { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Failed to upload profile picture!
+                </div>
+            <% } %>
+
+            <% if (query.error === 'nofile') { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Please select an image file!
+                </div>
+            <% } %>
+
+            <% if (query.error === 'update') { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Failed to update profile!
+                </div>
+            <% } %>
+
+            <!-- Profile Content - 2 Column Layout -->
+            <div class="profile-container">
+                <!-- LEFT COLUMN -->
+                <div class="profile-left-column">
+                    <!-- Profile Photo Section -->
+                    <div class="profile-card">
+                        <div class="profile-photo-section">
+                            <div class="photo-wrapper">
+                                <% if (user.profilePhoto) { %>
+                                    <img src="/uploads/profiles/<%= user.profilePhoto %>" 
+                                         alt="Profile Picture" 
+                                         class="profile-picture" />
+                                <% } else { %>
+                                    <div class="default-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                <% } %>
+                                
+                                <form action="/student/profile/upload-photo" 
+                                      method="POST" 
+                                      enctype="multipart/form-data" 
+                                      id="photoUploadForm">
+                                    <label for="profilePhotoInput" class="photo-upload-btn" title="Change Photo">
+                                        <i class="fas fa-camera"></i>
+                                    </label>
+                                    <input type="file" 
+                                           id="profilePhotoInput" 
+                                           name="profilePhoto" 
+                                           accept="image/*" 
+                                           style="display: none;" 
+                                           onchange="document.getElementById('photoUploadForm').submit()">
+                                </form>
+                            </div>
+
+                            <h2 class="profile-name"><%= user.name %></h2>
+                            <p class="profile-email">
+                                <i class="fas fa-envelope"></i>
+                                <%= user.email %>
+                            </p>
+
+                            <button class="btn-change-photo" onclick="document.getElementById('profilePhotoInput').click()">
+                                <i class="fas fa-camera"></i>
+                                CHANGE PHOTO
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profile Information -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>
+                                <i class="fas fa-user-edit"></i>
+                                Profile Information
+                            </h3>
+                        </div>
+
+                        <form action="/student/profile/update" method="POST" class="profile-form">
+                            <div class="form-group">
+                                <label for="name">
+                                    <i class="fas fa-user"></i>
+                                    Full Name
+                                </label>
+                                <input type="text" 
+                                       id="name" 
+                                       name="name" 
+                                       value="<%= user.name %>" 
+                                       required 
+                                       placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" 
+                                       id="email" 
+                                       name="email" 
+                                       value="<%= user.email %>" 
+                                       required 
+                                       placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i>
+                                    Phone Number
+                                </label>
+                                <input type="tel" 
+                                       id="phone" 
+                                       name="phone" 
+                                       value="<%= user.phone || '' %>" 
+                                       placeholder="Enter your phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-shield-alt"></i>
+                                    Role
+                                </label>
+                                <input type="text" 
+                                       value="<%= user.role %>" 
+                                       readonly 
+                                       disabled 
+                                       class="readonly-input">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="profile-right-column">
+                    <!-- Change Password -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>
+                                <i class="fas fa-lock"></i>
+                                Change Password
+                            </h3>
+                        </div>
+
+                        <p class="security-text">
+                            Ensure your account is using a strong password to stay secure.
+                        </p>
+
+                        <form action="/student/profile/change-password" method="POST" class="profile-form">
+                            <div class="form-group">
+                                <label for="oldPassword">
+                                    <i class="fas fa-key"></i>
+                                    Current Password
+                                </label>
+                                <input type="password" 
+                                       id="oldPassword" 
+                                       name="oldPassword" 
+                                       required 
+                                       placeholder="Enter current password"
+                                       minlength="6">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="newPassword">
+                                    <i class="fas fa-lock"></i>
+                                    New Password
+                                </label>
+                                <input type="password" 
+                                       id="newPassword" 
+                                       name="newPassword" 
+                                       required 
+                                       placeholder="Enter new password"
+                                       minlength="6">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">
+                                    <i class="fas fa-lock"></i>
+                                    Confirm New Password
+                                </label>
+                                <input type="password" 
+                                       id="confirmPassword" 
+                                       name="confirmPassword" 
+                                       required 
+                                       placeholder="Confirm new password"
+                                       minlength="6">
+                            </div>
+
+                            <button type="submit" class="btn btn-secondary" onclick="return validatePassword()">
+                                <i class="fas fa-shield-alt"></i>
+                                Change Password
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Account Information -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>
+                                <i class="fas fa-info-circle"></i>
+                                Account Information
+                            </h3>
+                        </div>
+
+                        <div class="account-info">
+                            <div class="info-item">
+                                <i class="fas fa-user-tag"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Account Type</span>
+                                    <span class="info-value"><%= user.role %></span>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div class="info-content">
+                                    <span class="info-label">Member Since</span>
+                                    <span class="info-value"><%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></span>
+                                </div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fas fa-id-card"></i>
+                                <div class="info-content">
+                                    <span class="info-label">User ID</span>
+                                    <span class="info-value"><%= user._id.toString().slice(-8).toUpperCase() %></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const sidebar = document.getElementById("sidebar");
+        const menuBtn = document.getElementById("menuToggle");
+        const layout = document.getElementById("appLayout");
+        const mainContainer = document.getElementById("mainContainer");
+        const themeToggle = document.getElementById("themeToggle");
+
+        if (menuBtn && sidebar) {
+            menuBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                sidebar.classList.toggle("active");
+                layout.classList.toggle("menu-open");
+            });
+        }
+
+        if (mainContainer && sidebar) {
+            mainContainer.addEventListener("click", () => {
+                if (sidebar.classList.contains("active")) {
+                    sidebar.classList.remove("active");
+                    layout.classList.remove("menu-open");
+                }
+            });
+        }
+
+        if (layout && sidebar) {
+            layout.addEventListener("click", (e) => {
+                if (sidebar.classList.contains("active") && 
+                    !sidebar.contains(e.target) && 
+                    !menuBtn.contains(e.target)) {
+                    sidebar.classList.remove("active");
+                    layout.classList.remove("menu-open");
+                }
+            });
+        }
+
+        if (sidebar) {
+            sidebar.addEventListener("click", (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Dark Mode Toggle
+        if (themeToggle) {
+            themeToggle.addEventListener("click", () => {
+                document.body.classList.toggle("dark-mode");
+                const isDarkMode = document.body.classList.contains("dark-mode");
+                themeToggle.innerHTML = isDarkMode 
+                    ? '<i class="fas fa-moon"></i>' 
+                    : '<i class="fas fa-sun"></i>';
+            });
+        }
+
+        // ESC key to close sidebar
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && sidebar && sidebar.classList.contains("active")) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+
+        // Validate Password Match
+        function validatePassword() {
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (newPass !== confirmPass) {
+                alert('⚠️ New password and confirm password do not match!');
+                return false;
+            }
+
+            if (newPass.length < 6) {
+                alert('⚠️ Password must be at least 6 characters long!');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Auto-hide alerts after 5 seconds
+        document.addEventListener('DOMContentLoaded', () => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    setTimeout(() => alert.remove(), 300);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <i class="fas fa-graduation-cap"></i> <span>Student Panel</span>
+    </div>
+
+    <a href="/student/dashboard" class="nav-item <%= active === 'dashboard' ? 'active' : '' %>">
+        <i class="fas fa-home"></i> Dashboard
+    </a>
+
+    <a href="/student/upload" class="nav-item <%= active === 'upload' ? 'active' : '' %>">
+        <i class="fas fa-file-upload"></i> Upload Assignment
+    </a>
+
+    <a href="/student/bulk-upload" class="nav-item <%= active === 'bulk' ? 'active' : '' %>">
+        <i class="fas fa-layer-group"></i> Bulk Upload
+    </a>
+
+    <a href="/student/assignments" class="nav-item <%= active === 'assignments' ? 'active' : '' %>">
+        <i class="fas fa-list-alt"></i> My Assignments
+    </a>
+    
+    <a href="/auth/logout" class="logout-button">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+
+</aside>
+
+<style>
+/* Add this style block *only if* you want to ensure the logo icon in the sidebar displays correctly */
+.logo i {
+    font-size: 24px;
+    margin-right: 5px;
+}
+.logo span {
+    font-weight: 800;
+}
+</style>

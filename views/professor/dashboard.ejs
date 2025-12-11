@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/src/css/professor-dashboard.css">
+</head>
+<body>
+  <div class="layout" id="appLayout">
+    <%- include("../partials/professor-sidebar", { active: 'dashboard' }) %>
+
+    <main class="main-container" id="mainContainer">
+
+    <div class="top-bar">
+        <button id="menuToggle" class="mobile-menu-btn" title="Toggle Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <div class="dashboard-with-sidebar">
+        
+        <div class="dashboard-main">
+
+            <div class="welcome-card-enhanced">
+                <div class="welcome-left">
+                    <div class="header-icon-wrapper">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h1>Professor Dashboard</h1>
+                        <p>Welcome back, <%= user.name %>! Manage your assignment reviews</p>
+                    </div>
+                </div>
+                <div class="welcome-actions">
+                    <a href="/professor/profile" class="action-btn profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Profile</span>
+                    </a>
+                    <a href="/professor/settings" class="action-btn settings-btn">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+
+            <% if (query.success === 'approved') { %>
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i> 
+                    <span>Assignment approved successfully!</span>
+                </div>
+            <% } %>
+            <% if (query.success === 'rejected') { %>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle"></i> 
+                    <span>Assignment rejected successfully!</span>
+                </div>
+            <% } %>
+            <% if (query.error) { %>
+                <div class="alert alert-error">
+                    <i class="fas fa-exclamation-circle"></i> 
+                    <span>An error occurred: <%= query.error %></span>
+                </div>
+            <% } %>
+
+            <div class="stats-row">
+                <div class="stat-card pending">
+                    <h3><%= totalPending %></h3>
+                    <p>Pending Reviews</p>
+                </div>
+
+                <div class="stat-card reviewed">
+                    <h3><%= totalReviewed %></h3>
+                    <p>Total Reviewed</p>
+                </div>
+
+                <div class="stat-card approved">
+                    <h3><%= approvedCount %></h3>
+                    <p>Approved</p>
+                </div>
+
+                <div class="stat-card rejected">
+                    <h3><%= rejectedCount %></h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Pending Assignment Reviews</h2>
+
+            <div class="table-card">
+                <% if (totalPending > 0) { %>
+                    <div class="table-card-title">
+                        <span class="badge-count"><%= totalPending %> Pending</span>
+                    </div>
+                <% } %>
+                
+                <div class="table-wrapper">
+                    <% if (!pendingReviews || pendingReviews.length === 0) { %>
+                        <div class="empty-msg">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>No pending reviews</p>
+                        </div>
+                    <% } else { %>
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-user"></i> STUDENT</th>
+                                    <th><i class="fas fa-file-alt"></i> ASSIGNMENT</th>
+                                    <th><i class="fas fa-calendar"></i> SUBMITTED</th>
+                                    <th><i class="fas fa-hourglass-half"></i> DAYS</th>
+                                    <th><i class="fas fa-cog"></i> ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% pendingReviews.forEach(function(assignment) { %>
+                                    <tr>
+                                        <td data-label="Student">
+                                            <div class="student-info">
+                                                <div class="student-avatar">
+                                                    <i class="fas fa-user-graduate"></i>
+                                                </div>
+                                                <div class="student-details">
+                                                    <strong class="student-name"><%= assignment.student.name %></strong>
+                                                    <span class="student-email"><%= assignment.student.email %></span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td data-label="Assignment">
+                                            <strong><%= assignment.title %></strong>
+                                        </td>
+                                        <td data-label="Submitted">
+                                            <span class="date-cell">
+                                                <i class="fas fa-calendar-day"></i> 
+                                                <%= new Date(assignment.createdAt).toLocaleDateString() %>
+                                            </span>
+                                        </td>
+                                        <td data-label="Days Pending">
+                                            <span class="days-badge <%= assignment.daysPending > 7 ? 'urgent' : assignment.daysPending > 3 ? 'warning' : 'normal' %>">
+                                                <%= assignment.daysPending %> days
+                                            </span>
+                                        </td>
+                                        <td class="action-icons" data-label="Actions">
+                                            <a href="/professor/assignment/<%= assignment._id %>" class="btn-action review" title="Review Assignment">
+                                                <i class="fas fa-eye"></i> Review
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% } %>
+                </div>
+            </div>
+
+            <% if (recentActivity && recentActivity.length > 0) { %>
+                <h2 class="section-title">Recent Activity</h2>
+                
+                <div class="activity-card">
+                    <div class="activity-list">
+                        <% recentActivity.forEach(activity => { %>
+                            <div class="activity-item">
+                                <div class="activity-icon <%= activity.status.toLowerCase() %>">
+                                    <i class="fas fa-<%= activity.status === 'Approved' ? 'check' : 'times' %>"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">
+                                        <strong><%= activity.status %></strong> assignment from 
+                                        <strong><%= activity.student.name %></strong>
+                                    </p>
+                                    <span class="activity-time">
+                                        <%= new Date(activity.updatedAt).toLocaleString('en-US', { 
+                                            month: 'numeric', 
+                                            day: 'numeric', 
+                                            year: 'numeric', 
+                                            hour: 'numeric', 
+                                            minute: '2-digit', 
+                                            hour12: true 
+                                        }) %>
+                                    </span>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            <% } %>
+
+        </div>
+
+        <aside class="dashboard-right-sidebar">
+
+            <div class="sidebar-widget profile-widget-new">
+                <div class="widget-header-new">
+                    <i class="fas fa-user-circle"></i>
+                    <h3 class="profile-name-new"><%= user.name %></h3>
+                    <span class="profile-email-new"><%= user.email %></span>
+                </div>
+                <div class="widget-body-new">
+                    <div class="profile-summary-grid">
+                        <div class="summary-item">
+                            <i class="fas fa-clipboard-check approved-color"></i>
+                            <div class="summary-details">
+                                <strong><%= approvedCount %></strong>
+                                <span>Approved</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-hourglass-half pending-color"></i>
+                            <div class="summary-details">
+                                <strong><%= totalPending %></strong>
+                                <span>Pending</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-thumbs-up primary-color"></i>
+                            <div class="summary-details">
+                                <strong><%= totalReviewed > 0 ? Math.round((approvedCount / totalReviewed) * 100) : 0 %>%</strong>
+                                <span>Approval Rate</span>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <i class="fas fa-clock text-secondary"></i>
+                            <div class="summary-details">
+                                <strong>2.3 days</strong>
+                                <span>Avg Response Time</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="/professor/profile" class="widget-btn-link edit-profile-btn">
+                        <i class="fas fa-pen-fancy"></i>
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-widget quick-links-widget">
+                <div class="widget-header">
+                    <h3><i class="fas fa-link"></i> Quick Links</h3>
+                </div>
+                <div class="widget-body">
+                    <a href="/professor/assignments" class="widget-action-link">
+                        <i class="fas fa-list-alt"></i>
+                        <span>Review All Assignments</span>
+                    </a>
+                    <a href="/professor/settings#preferences" class="widget-action-link">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Manage Preferences</span>
+                    </a>
+                    <a href="/professor/help" class="widget-action-link">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Support Center</span>
+                    </a>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  const menuBtn = document.getElementById("menuToggle");
+  const sidebar = document.getElementById("sidebar");
+  const appLayout = document.getElementById("appLayout");
+  
+  function setViewportHeight() {
+    let vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+  }
+  
+  setViewportHeight();
+  window.addEventListener('resize', setViewportHeight);
+  window.addEventListener('orientationchange', setViewportHeight);
+
+  if (menuBtn && sidebar) {
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      sidebar.classList.toggle("active");
+      appLayout.classList.toggle("menu-open");
+      document.body.style.overflow = sidebar.classList.contains("active") ? 'hidden' : '';
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (window.innerWidth <= 768 && sidebar && sidebar.classList.contains("active")) {
+      if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+        sidebar.classList.remove("active");
+        appLayout.classList.remove("menu-open");
+        document.body.style.overflow = '';
+      }
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && sidebar) {
+      sidebar.classList.remove("active");
+      appLayout.classList.remove("menu-open");
+      document.body.style.overflow = '';
+    }
+  });
+
+  const navLinks = document.querySelectorAll('.nav-item');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 768 && sidebar) {
+        sidebar.classList.remove("active");
+        appLayout.classList.remove("menu-open");
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  const alerts = document.querySelectorAll(".alert");
+  alerts.forEach(alert => {
+    setTimeout(() => {
+      alert.style.animation = "slideOut 0.3s ease forwards";
+      setTimeout(() => alert.remove(), 300);
+    }, 5000);
+  });
+
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  document.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  document.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, { passive: true });
+
+  function handleSwipe() {
+    if (window.innerWidth <= 768 && sidebar) {
+      const swipeDistance = 50;
+      if (touchEndX > touchStartX + swipeDistance && touchStartX < 50) {
+        sidebar.classList.add('active');
+        appLayout.classList.add('menu-open');
+        document.body.style.overflow = 'hidden';
+      }
+      if (touchStartX > touchEndX + swipeDistance && sidebar.classList.contains('active')) {
+        sidebar.classList.remove('active');
+        appLayout.classList.remove('menu-open');
+        document.body.style.overflow = '';
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

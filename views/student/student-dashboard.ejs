@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="/src/css/student-dashboard.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="layout" id="appLayout">
+
+    <%- include('../partials/sidebar', { active: 'dashboard' }) %>
+
+    <main class="main-container" id="mainContainer">
+
+    <div class="top-bar">
+    <button id="menuToggle" class="mobile-menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="top-right">
+        <button id="themeToggle" class="icon-btn">
+            <i class="fas fa-sun"></i>
+        </button>
+
+        <a href="/student/profile" class="profile-box">
+            <% if (user.profilePhoto) { %>
+                <img src="/uploads/profiles/<%= user.profilePhoto %>" 
+                     alt="<%= user.name %>" 
+                     class="profile-avatar" />
+            <% } else { %>
+                <i class="fas fa-user-circle"></i>
+            <% } %>
+            <span><%= user.name %></span>
+        </a>
+    </div>
+</div>
+
+
+        <div class="welcome-card">
+            <h1>Welcome, <%= user.name %> 👋</h1>
+            <p>Your assignment progress is shown below.</p>
+        </div>
+
+        <!-- STATS CARDS - THESE WILL NOW BE VISIBLE -->
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card draft">
+                <h3><%= counts.Draft %></h3>
+                <p>Draft</p>
+            </div>
+            <div class="stat-card submitted">
+                <h3><%= counts.Submitted %></h3>
+                <p>Submitted</p>
+            </div>
+            <div class="stat-card approved">
+                <h3><%= counts.Approved %></h3>
+                <p>Approved</p>
+            </div>
+            <div class="stat-card rejected">
+                <h3><%= counts.Rejected %></h3>
+                <p>Rejected</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Recent Assignments</h2>
+
+        <div class="recent-assignments">
+            <% if (recentAssignments.length === 0) { %>
+                <p class="empty-msg">No assignments uploaded yet.</p>
+            <% } else { %>
+                <% recentAssignments.forEach(a => { %>
+                    <div class="assignment-card">
+                        <h3><%= a.title %></h3>
+                        <p>Status:
+                            <span class="status <%= a.status.toLowerCase() %>">
+                                <%= a.status %>
+                            </span>
+                        </p>
+                        <small>Uploaded: <%= a.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %></small>
+                        
+                        <a href="/student/assignments/<%= a._id %>" class="view-details-btn">
+                            View Details <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+
+    </main>
+</div>
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuToggle");
+    const layout = document.getElementById("appLayout");
+    const mainContainer = document.getElementById("mainContainer");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // 1. Mobile Menu Toggle - Open/Close Sidebar
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation(); // Prevent click from bubbling
+            sidebar.classList.toggle("active");
+            layout.classList.toggle("menu-open");
+        });
+    }
+
+    // 2. Close Sidebar when clicking OUTSIDE (on the main content or overlay)
+    if (mainContainer && sidebar) {
+        mainContainer.addEventListener("click", () => {
+            if (sidebar.classList.contains("active")) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    // 3. Close Sidebar when clicking on the dark overlay
+    if (layout && sidebar) {
+        layout.addEventListener("click", (e) => {
+            // Check if click is on the overlay (not sidebar or menu button)
+            if (
+                sidebar.classList.contains("active") && 
+                !sidebar.contains(e.target) && 
+                !menuBtn.contains(e.target)
+            ) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    // 4. Prevent sidebar clicks from closing it
+    if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+            e.stopPropagation(); // Don't close when clicking inside sidebar
+        });
+    }
+
+    // 5. Dark Mode Toggle
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDarkMode = document.body.classList.contains("dark-mode");
+            themeToggle.innerHTML = isDarkMode 
+                ? '<i class="fas fa-moon"></i>' 
+                : '<i class="fas fa-sun"></i>';
+        });
+    }
+
+    // 6. Close sidebar on ESC key press
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar && sidebar.classList.contains("active")) {
+            sidebar.classList.remove("active");
+            layout.classList.remove("menu-open");
+        }
+    });
+</script>
+
+
+</body>
+</html>

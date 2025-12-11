@@ -1,0 +1,616 @@
+/* ========================================
+    ATTRACTIVE UNIVERSITY LOGIN UI (LIGHT, MODERN, RESPONSIVE)
+======================================== */
+
+/* --- GENERAL & BACKGROUND --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Clean background with a subtle, professional blue tint */
+    background-color: #eef2ff; 
+    color: #333;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* --- TWO-COLUMN LAYOUT --- */
+.login-container {
+    display: flex;
+    width: 800px; 
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden; 
+    background: #ffffff;
+}
+
+/* --- LEFT SIDE: IMAGE/ILLUSTRATION --- */
+.auth-image-side {
+    flex: 1;
+    background: #3f51b5; /* Primary color background */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    color: white;
+    text-align: center;
+}
+
+.illustration-placeholder h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.illustration-placeholder p {
+    font-size: 16px;
+    opacity: 0.85;
+}
+
+/* Styling the SVG icon in the placeholder */
+.illustration-placeholder svg {
+    stroke: white; 
+    stroke-width: 1.5;
+}
+
+
+/* --- RIGHT SIDE: FORM CARD --- */
+.auth-box {
+    width: 400px; 
+    padding: 40px;
+    background: #ffffff; 
+    border-radius: 0; 
+    box-shadow: none; 
+}
+
+/* HEADINGS */
+.auth-project {
+    font-size: 22px; 
+    font-weight: 700;
+    color: #1a365d; 
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.auth-subtext {
+    text-align: center;
+    font-size: 14px;
+    color: #607d8b; 
+    margin-bottom: 30px; 
+}
+
+.auth-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #333;
+    border-bottom: 1px solid #e0e6ed; 
+    padding-bottom: 10px;
+}
+
+/* FORM - LABELS & INPUTS */
+label {
+    font-size: 12px; 
+    font-weight: 700;
+    color: #4a658a; 
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="email"] {
+    width: 100%;
+    padding: 12px; 
+    border: 1px solid #c0ccda; 
+    border-radius: 6px; 
+    background: #fcfdff; 
+    color: #333;
+    transition: all 0.2s ease;
+    font-size: 15px; 
+    margin-bottom: 20px;
+}
+
+input:focus {
+    border-color: #3f51b5; 
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15); 
+    outline: none;
+}
+
+/* --- PASSWORD FIELD FIX (For Show/Hide) --- */
+.pass-row {
+    position: relative;
+    display: flex; 
+    border: 1px solid #c0ccda; 
+    border-radius: 6px; 
+    background: #fcfdff; 
+    transition: border-color 0.2s ease;
+    margin-bottom: 10px;
+}
+
+.pass-row:focus-within {
+     border-color: #3f51b5;
+}
+
+.pass-row input {
+    flex-grow: 1; 
+    border: none;
+    background: transparent;
+    margin-bottom: 0;
+    padding: 12px;
+}
+
+.pass-row input:focus {
+    box-shadow: none; 
+}
+
+.show-btn {
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #3f51b5; 
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap; 
+}
+
+/* FORGOT PASSWORD */
+.forgot-wrapper {
+    text-align: right;
+    margin-top: -6px;
+    margin-bottom: 25px;
+}
+
+.forgot-link {
+    font-size: 13px;
+    color: #3f51b5; 
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* BUTTON REFINEMENT */
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px; 
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    
+    background: #3f51b5; 
+    color: white;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(63, 81, 181, 0.2);
+}
+
+.auth-btn:hover {
+    background: #303f9f; 
+    box-shadow: 0 6px 15px rgba(63, 81, 181, 0.3);
+    transform: translateY(-1px);
+}
+
+/* ERROR */
+.auth-error {
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 14px;
+    color: #c0392b;
+    background: #fde8e7; 
+    border: 1px solid #f2c7c5;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ========================================
+    RESPONSIVENESS (MOBILE STYLES)
+======================================== */
+@media (max-width: 850px) {
+    /* Main container collapses to a single column */
+    .login-container {
+        width: 100%; /* Take full width on smaller screens */
+        max-width: 400px; /* Limit max width for tablets/mid-size devices */
+        flex-direction: column;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Less dramatic shadow on mobile */
+    }
+    
+    /* Hide the attractive side panel on mobile to save space */
+    .auth-image-side {
+        display: none; 
+    }
+    
+    /* Adjust form box padding for better use of mobile screen space */
+    .auth-box {
+        width: 100%;
+        padding: 30px;
+    }
+    
+    /* Remove any internal borders/shadows that looked good only with the side panel */
+    .auth-box {
+        border-radius: 12px;
+    }
+}
+/* ... (Keep all existing CSS from the previous response UNCHANGED down to the media query) ... */
+
+/* --- GENERAL & BACKGROUND FIX --- */
+/* Add this property to the page wrapper to ensure no horizontal scrollbar is triggered unnecessarily */
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* FIX: Prevents horizontal scrollbar on small screens */
+    overflow-x: hidden; 
+}
+
+/* ... (Keep all existing CSS down to the media query) ... */
+
+/* ========================================
+    RESPONSIVENESS (MOBILE STYLES OPTIMIZED)
+======================================== */
+/* ========================================
+   FINAL RESPONSIVE SYSTEM
+======================================== */
+
+/* Tablet & below */
+@media (max-width: 900px) {
+    .login-container {
+        max-width: 95%;
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+        width: 95%;
+        max-width: 420px;
+        margin: 0 auto;
+        border-radius: 14px;
+    }
+
+    .auth-image-side {
+        display: none;
+    }
+
+    .auth-box {
+        width: 100%;
+        padding: 28px 20px;
+        box-sizing: border-box;
+    }
+
+    .auth-project {
+        font-size: 20px;
+    }
+
+    .auth-title {
+        font-size: 18px;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    .pass-row,
+    .auth-btn {
+        width: 100%;
+    }
+}
+
+/* Small phones (iPhone SE, Android mini) */
+@media (max-width: 420px) {
+    .auth-box {
+        padding: 22px 14px;
+    }
+}
+/* ========================================
+   FINAL MOBILE FULL-PANEL FIX
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Remove rounded corners & shadow on mobile */
+    .login-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Remove outer white card look */
+    .auth-box {
+        padding: 20px 18px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* Reduce spacing for compact mobile layout */
+    .auth-project {
+        margin-top: 5px;
+        font-size: 20px;
+    }
+
+    .auth-title {
+        margin-top: 5px;
+    }
+
+    /* Make inputs fill screen properly */
+    input[type="email"],
+    input[type="password"],
+    .pass-row,
+    .auth-btn {
+        width: 100% !important;
+    }
+}
+/* FORM WIDTH CONTROL */
+.form-wrapper {
+    max-width: 360px;   /* Perfect width */
+    width: 100%;
+    margin: 0 auto;     /* center the inputs */
+}
+input[type="email"],
+input[type="password"],
+.pass-row,
+.auth-btn {
+    width: 100%;
+    box-sizing: border-box;
+}
+/* RESET PASSWORD PAGE STYLES */
+.reset-box, 
+.otp-box {
+    max-width: 400px;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.reset-title, .otp-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a365d;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reset-box label,
+.otp-box label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4a658a;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.reset-box input,
+.otp-box input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #c0ccda;
+    background: #f5f7ff;
+    margin-bottom: 20px;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.reset-box input:focus,
+.otp-box input:focus {
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 3px rgba(63,81,181,0.2);
+    outline: none;
+}
+
+.reset-btn,
+.otp-btn {
+    width: 100%;
+    padding: 14px;
+    background: #3f51b5;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.reset-btn:hover,
+.otp-btn:hover {
+    background: #303f9f;
+}
+
+.center-note {
+    text-align:center;
+    color:#8a8a8a;
+    font-size:13px;
+    margin-top:15px;
+}
+/* ========================================
+   PROFILE PAGE STYLES (student-profile.css)
+======================================== */
+
+/* --- Layout Container --- */
+.main-container {
+    /* Ensures the content (like the profile card) is centered and has padding */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    /* Styles for "My Profile" */
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a365d; /* Dark Blue */
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+
+/* --- Profile Card Structure --- */
+.profile-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+    max-width: 500px; /* Constrain the width as seen in the image */
+    margin: 0 auto 40px auto; /* Center the card and add bottom margin */
+}
+
+/* --- General Info (Top section of the card) --- */
+.profile-info h2 {
+    font-size: 24px;
+    color: #3f51b5; /* Primary Blue for the name */
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.profile-info p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.profile-info p b {
+    font-weight: 700;
+    color: #333;
+    margin-right: 5px;
+}
+
+/* --- Form Styling --- */
+.profile-form {
+    margin-top: 30px;
+}
+
+.profile-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a658a;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 15px; /* Spacing between input groups */
+}
+
+.profile-form input[type="text"],
+.profile-form input[type="email"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c0ccda;
+    border-radius: 6px;
+    background: #fcfdff;
+    font-size: 15px;
+    box-sizing: border-box; /* Important for full width */
+    transition: all 0.2s ease;
+}
+
+.profile-form input:focus {
+    border-color: #3f51b5;
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);
+    outline: none;
+}
+
+/* --- Save Changes Button --- */
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #4caf50; /* Green color as seen in the image */
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(76, 175, 80, 0.3);
+}
+
+.save-btn:hover {
+    background: #388e3c;
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+}
+
+/* --- Change Password Box --- */
+.password-box {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e0e6ed;
+}
+
+.password-box h3 {
+    font-size: 18px;
+    color: #d32f2f; /* Red color as seen in the image */
+    text-align: center;
+    font-weight: 700;
+    margin: 0 0 20px 0;
+}
+
+.password-box form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #4a658a;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+.password-box input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c0ccda;
+    border-radius: 6px;
+    background: #fcfdff;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.password-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #3f51b5; /* Using the primary blue color */
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.password-btn:hover {
+    background: #303f9f;
+}
+
+/* --- Responsive Adjustments for Mobile --- */
+@media (max-width: 600px) {
+    .profile-card {
+        padding: 20px;
+        max-width: 95%; /* Adjust for smaller screens */
+        border-radius: 8px;
+    }
+
+    .profile-info h2 {
+        font-size: 22px;
+    }
+
+    .page-title {
+        font-size: 24px;
+        margin: 15px 0 25px 0;
+    }
+}

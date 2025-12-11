@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify OTP - University Portal</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/src/css/professor-dashboard.css" />
+    <link rel="stylesheet" href="/src/css/otp-verify.css" />
+</head>
+
+<body>
+<div class="layout" id="appLayout">
+    
+    <%- include("../partials/professor-sidebar", { active: 'assignments' }) %>
+
+    <main class="main-container" id="mainContainer">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button id="menuToggle" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="top-right">
+                <button id="themeToggle" class="icon-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <a href="/professor/profile" class="profile-box">
+                    <% if (user && user.profilePhoto) { %>
+                        <img src="/uploads/profiles/<%= user.profilePhoto %>" class="profile-avatar" alt="<%= user.name %>" />
+                    <% } else { %>
+                        <i class="fas fa-user-circle"></i>
+                    <% } %>
+                    <span><%= user.name %></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- OTP Verification Page -->
+        <div class="otp-page">
+
+            <!-- Header Section -->
+            <div class="otp-header-section">
+                <a href="/professor/assignment/<%= assignmentId %>" class="btn-back-otp">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Assignment
+                </a>
+                
+                <div class="breadcrumb-nav">
+                    <span>Assignments</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span>Review</span>
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="active">Verify OTP</span>
+                </div>
+            </div>
+
+            <!-- Page Title -->
+            <div class="otp-title-bar">
+                <div class="title-content">
+                    <div class="title-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div class="title-info">
+                        <h1>Secure Verification</h1>
+                        <p>Complete OTP verification to approve assignment</p>
+                    </div>
+                </div>
+                <% if (assignment) { %>
+                    <div class="status-badge-lg <%= assignment.status.toLowerCase() %>">
+                        <i class="fas fa-<%= assignment.status === 'Submitted' ? 'clock' : assignment.status === 'Approved' ? 'check-circle' : 'times-circle' %>"></i>
+                        <span><%= assignment.status %></span>
+                    </div>
+                <% } %>
+            </div>
+
+            <!-- Error Alert -->
+            <% if (query && query.error === "invalid_otp") { %>
+                <div class="alert-box error">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="alert-content">
+                        <strong>Invalid OTP</strong>
+                        <p>The code you entered is incorrect. Please try again.</p>
+                    </div>
+                    <button class="alert-dismiss" onclick="this.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            <% } %>
+
+            <!-- OTP Verification Card -->
+            <div class="otp-verification-card">
+                
+                <div class="otp-card-icon">
+                    <div class="icon-circle">
+                        <i class="fas fa-envelope-circle-check"></i>
+                    </div>
+                </div>
+
+                <h2 class="otp-card-title">Enter Verification Code</h2>
+                <p class="otp-card-subtitle">
+                    We've sent a 6-digit code to<br>
+                    <span class="email-highlight"><%= email %></span>
+                </p>
+
+                <!-- OTP Form -->
+                <form id="otpForm" method="POST" action="/professor/assignment/<%= assignmentId %>/verify-otp">
+                    
+                    <div class="otp-inputs-container">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                        <input type="text" maxlength="1" class="otp-input" pattern="[0-9]" inputmode="numeric" required autocomplete="off">
+                    </div>
+
+                    <input type="hidden" name="otp" id="otpValue">
+
+                    <button type="submit" class="btn-verify-submit" id="verifyBtn" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        Verify & Approve Assignment
+                    </button>
+                </form>
+
+                <!-- Timer -->
+                <div class="otp-timer-box" id="timerBox">
+                    <i class="fas fa-clock"></i>
+                    <span>Code expires in <strong id="countdown">10:00</strong></span>
+                </div>
+
+                <!-- Expired Message -->
+                <div class="otp-expired-box" id="expiredBox" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>This code has expired</span>
+                </div>
+
+                <!-- Resend -->
+                <div class="otp-resend-section" id="resendSection">
+                    <p>Didn't receive the code?</p>
+                    <button type="button" class="btn-resend" onclick="window.location.reload()">
+                        <i class="fas fa-rotate"></i>
+                        Resend Code
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Security Notice -->
+            <div class="security-notice">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Security Notice</strong>
+                    <p>Never share this code with anyone. Our team will never ask for your OTP.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // OTP Input Management
+    const inputs = document.querySelectorAll(".otp-input");
+    const otpValue = document.getElementById("otpValue");
+    const verifyBtn = document.getElementById("verifyBtn");
+    const form = document.getElementById("otpForm");
+
+    // Auto-focus first input
+    inputs[0].focus();
+
+    inputs.forEach((input, index) => {
+        // Handle input
+        input.addEventListener("input", (e) => {
+            const value = e.target.value;
+            
+            // Only allow digits
+            if (!/^\d$/.test(value)) {
+                e.target.value = "";
+                return;
+            }
+
+            // Move to next input
+            if (value && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+
+            updateOTPValue();
+        });
+
+        // Handle backspace
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace") {
+                if (!input.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            } else if (e.key === "ArrowLeft" && index > 0) {
+                inputs[index - 1].focus();
+            } else if (e.key === "ArrowRight" && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+
+        // Handle paste
+        input.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const pastedData = e.clipboardData.getData("text").trim();
+            
+            if (/^\d{6}$/.test(pastedData)) {
+                pastedData.split("").forEach((char, i) => {
+                    if (inputs[i]) {
+                        inputs[i].value = char;
+                    }
+                });
+                inputs[5].focus();
+                updateOTPValue();
+            }
+        });
+
+        // Prevent non-numeric input
+        input.addEventListener("keypress", (e) => {
+            if (!/^\d$/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    function updateOTPValue() {
+        const otp = Array.from(inputs).map(input => input.value).join("");
+        otpValue.value = otp;
+        
+        if (otp.length === 6) {
+            verifyBtn.disabled = false;
+            verifyBtn.classList.add("active");
+        } else {
+            verifyBtn.disabled = true;
+            verifyBtn.classList.remove("active");
+        }
+    }
+
+    // Countdown Timer
+    let timeRemaining = 600; // 10 minutes in seconds
+    const countdownElement = document.getElementById("countdown");
+    const timerBox = document.getElementById("timerBox");
+    const expiredBox = document.getElementById("expiredBox");
+    const resendSection = document.getElementById("resendSection");
+
+    const timerInterval = setInterval(() => {
+        timeRemaining--;
+        
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        countdownElement.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+
+        // Change color when time is running out
+        if (timeRemaining <= 60) {
+            countdownElement.style.color = "var(--danger)";
+        }
+
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            handleExpiration();
+        }
+    }, 1000);
+
+    function handleExpiration() {
+        timerBox.style.display = "none";
+        expiredBox.style.display = "flex";
+        verifyBtn.disabled = true;
+        verifyBtn.classList.remove("active");
+        verifyBtn.innerHTML = '<i class="fas fa-ban"></i> Code Expired';
+        
+        inputs.forEach(input => {
+            input.disabled = true;
+            input.style.opacity = "0.5";
+        });
+
+        resendSection.style.marginTop = "20px";
+    }
+
+    // Form Submission with Loading State
+    form.addEventListener("submit", (e) => {
+        if (!verifyBtn.disabled) {
+            verifyBtn.disabled = true;
+            verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+        }
+    });
+
+    // Sidebar Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle("active");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (window.innerWidth <= 768 && 
+                sidebar.classList.contains("active") &&
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove("active");
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

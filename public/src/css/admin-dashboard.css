@@ -1,0 +1,1091 @@
+/* ============================================================
+   ADMIN DASHBOARD - FINAL FIXED RESPONSIVE THEME
+============================================================ */
+
+/* ROOT VARIABLES */
+:root {
+    --primary-color: #3498db;
+    --accent-color: #2ecc71;
+    --background-light: #ecf0f1;
+    --sidebar-dark: #2c3e50;
+    --card-light: #ffffff;
+    --text-dark: #2c3e50;
+    --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --sidebar-width: 260px;
+    --mobile-header-height: 58px;
+}
+
+/* RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: "Inter", sans-serif;
+    background: var(--background-light);
+    overflow-x: hidden;
+}
+
+/* =================================================================
+   SIDEBAR - DESKTOP LEFT FIXED
+================================================================= */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0; top: 0;
+    background: var(--sidebar-dark);
+    color: white;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+    z-index: 999;
+}
+
+.sidebar-logo {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 18px 20px;
+    background: #1e2a36;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.sidebar-nav { list-style: none; }
+
+.sidebar-nav a {
+    display: block;
+    padding: 14px 20px;
+    color: #d0d4d8;
+    border-left: 4px solid transparent;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.sidebar-nav a:hover {
+    background: #34495e;
+}
+
+.sidebar-nav a.active {
+    background: var(--primary-color);
+    border-left-color: var(--primary-color);
+    color: white;
+}
+
+/* LOGOUT BUTTON */
+.logout-link {
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    text-align: center;
+    padding: 10px;
+    margin: 25px 20px;
+    display: block;
+}
+
+/* =================================================================
+   MOBILE HEADER
+================================================================= */
+.mobile-header {
+    display: none;
+    background: var(--sidebar-dark);
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: var(--mobile-header-height);
+    z-index: 1000;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+#menuToggle {
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.mobile-header h2 {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* =================================================================
+   MAIN CONTENT AREA
+================================================================= */
+.main {
+    margin-left: var(--sidebar-width);
+    padding: 30px;
+    transition: margin-left 0.3s ease;
+}
+
+/* WELCOME CARD */
+.welcome-inner {
+    background: var(--card-light);
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--primary-color);
+}
+
+/* SECTION TITLE */
+.section-title {
+    padding-left: 14px;
+    border-left: 4px solid var(--accent-color);
+    font-size: 20px;
+    margin: 30px 0 18px;
+    font-weight: 700;
+}
+
+/* =================================================================
+   STAT CARDS
+================================================================= */
+.dashboard-grid {
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.stat-card {
+    background: var(--card-light);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid #dcdfe3;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+/* =================================================================
+   CHARTS
+================================================================= */
+.charts-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.chart-card {
+    background: var(--card-light);
+    padding: 22px;
+    height: 360px;
+    border: 1px solid #dcdfe3;
+    box-shadow: var(--shadow-soft);
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+/* =================================================================
+   TABLE
+================================================================= */
+.table-wrap {
+    background: var(--card-light);
+    padding: 18px;
+    margin-top: 25px;
+    border: 1px solid #dcdfe3;
+    overflow-x: auto;
+}
+
+.dept-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.dept-table th {
+    background: #e8eef5;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.dept-table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* =================================================================
+   TRUE MOBILE RESPONSIVE FIX  (THE PART YOUR CSS WAS MISSING)
+================================================================= */
+@media (max-width: 992px) {
+
+    /* SHOW MOBILE HEADER */
+    .mobile-header {
+        display: flex;
+    }
+
+    /* SIDEBAR DROPS FROM TOP */
+    .sidebar {
+        position: fixed;
+        width: 100%;
+        height: auto;
+        top: var(--mobile-header-height);
+        left: 0;
+        transform: translateY(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateY(0);
+    }
+
+    /* MAIN CONTENT PUSHED DOWN */
+    .main {
+        margin-left: 0;
+        padding: calc(var(--mobile-header-height) + 20px) 18px 20px 18px;
+        width: 100%;
+    }
+
+    /* CHARTS STACK VERTICALLY */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* EXTRA SMALL MOBILE FIX */
+@media (max-width: 600px) {
+    .chart-card { height: 300px; }
+    .chart-card canvas { height: 200px !important; }
+}
+/* ============================================================
+   ANIMATIONS (Professional & Lightweight)
+============================================================ */
+
+/* Fade-in for cards */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slide-down animation for mobile menu */
+.sidebar.active {
+    animation: slideDown 0.35s ease forwards;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+/* Pulse pointer bar */
+.section-title,
+.welcome-inner {
+    animation: pulseGlow 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+    from { border-left-color: var(--accent-color); }
+    to { border-left-color: #27ae60; }
+}
+
+/* Smooth hover scale */
+.stat-card:hover,
+.chart-card:hover,
+.table-wrap:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+/* Chart load animation */
+.chart-card canvas {
+    animation: chartAppear 0.8s ease;
+}
+
+@keyframes chartAppear {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* =================================================================
+   MOBILE UI IMPROVEMENT 
+================================================================= */
+
+@media (max-width: 992px) {
+
+    /* Reduce empty top space */
+    .main {
+        padding-top: calc(var(--mobile-header-height) + 10px);
+    }
+
+    /* Cards closer together */
+    .dashboard-grid,
+    .charts-grid {
+        gap: 12px;
+    }
+
+    .chart-card {
+        height: auto;
+        padding-bottom: 30px;
+    }
+
+    /* More shadow on mobile */
+    .stat-card,
+    .chart-card,
+    .table-wrap {
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Section titles closer */
+    .section-title {
+        margin-top: 25px;
+        margin-bottom: 10px;
+        padding-left: 12px;
+    }
+
+    /* Improve readability */
+    .stat-value {
+        font-size: 26px;
+    }
+
+    .dept-table {
+        min-width: 550px;
+    }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+    .chart-card canvas {
+        height: 180px !important;
+    }
+
+    .welcome-inner h1 {
+        font-size: 20px;
+    }
+}
+/* ============================================================
+   MOBILE FIX — CLEAN, NON-CONGESTED LAYOUT
+============================================================ */
+
+@media (max-width: 992px) {
+
+    /* More breathing room */
+    .main {
+        padding: calc(var(--mobile-header-height) + 15px) 14px 40px 14px;
+    }
+
+    /* Section spacing */
+    .section-title {
+        margin-top: 25px;
+        margin-bottom: 12px;
+        padding-left: 12px;
+    }
+
+    /* Card spacing & soft shadows */
+    .stat-card,
+    .chart-card,
+    .table-wrap {
+        padding: 18px;
+        margin-bottom: 18px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* softer */
+    }
+
+    /* Grid spacing */
+    .dashboard-grid,
+    .charts-grid {
+        gap: 16px;
+    }
+
+    /* Reduce chart height */
+    .chart-card {
+        height: 320px;
+    }
+
+    .chart-card canvas {
+        height: 180px !important;
+    }
+
+    /* Reduce title + value size */
+    .stat-title {
+        font-size: 14px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    /* Table readability fix */
+    .dept-table {
+        min-width: 550px;
+        font-size: 13px;
+    }
+}
+
+/* EXTRA SMALL SCREENS */
+@media (max-width: 480px) {
+
+    /* Extra breathing room */
+    .main {
+        padding: calc(var(--mobile-header-height) + 10px) 12px 30px 12px;
+    }
+
+    .chart-card {
+        height: 280px;
+    }
+
+    .chart-card canvas {
+        height: 150px !important;
+    }
+
+    .welcome-inner h1 {
+        font-size: 20px;
+    }
+}
+/* ============================================================
+   MOBILE UX FIX — REMOVE EMPTY AREAS + BALANCED COMPACT LAYOUT
+============================================================ */
+
+@media (max-width: 992px) {
+
+    /* Reduce extra padding so page does NOT feel empty */
+    .main {
+        padding-bottom: 20px;       /* was large */
+        padding-top: calc(var(--mobile-header-height) + 8px);
+    }
+
+    /* Shrink spacing between sections */
+    .section-title {
+        margin-top: 18px;
+        margin-bottom: 10px;
+    }
+
+    /* Reduce vertical gaps between cards */
+    .stat-card,
+    .chart-card,
+    .table-wrap {
+        margin-bottom: 14px;  /* reduce space */
+        padding: 15px;
+    }
+
+    /* Make charts slightly smaller to avoid long screen */
+    .chart-card {
+        height: 260px;
+    }
+
+    .chart-card canvas {
+        height: 150px !important;
+    }
+
+    /* Table fits tighter */
+    .dept-table {
+        font-size: 12px;
+        min-width: 480px;
+    }
+
+    /* NEW: Soft footer to prevent huge empty space */
+    .mobile-footer {
+        margin-top: 20px;
+        text-align: center;
+        padding: 15px 0;
+        color: #7f8c8d;
+        font-size: 12px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+
+    .chart-card {
+        height: 240px;
+    }
+
+    .chart-card canvas {
+        height: 130px !important;
+    }
+
+    .welcome-inner h1 {
+        font-size: 18px;
+    }
+}
+/* ====================================
+   HEADER FIX — FULL WIDTH + MORE HEIGHT
+==================================== */
+
+.mobile-header {
+    height: 70px;               /* Bigger top bar */
+    padding: 0 25px;
+    justify-content: space-between;
+}
+
+.mobile-header h2 {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* ====================================
+   TOP SECTION WIDTH FIX 
+==================================== */
+
+.welcome {
+    max-width: 900px;
+    margin: auto;
+}
+
+.welcome-inner {
+    padding: 22px 18px;
+}
+
+/* ====================================
+   STATS CARDS — CENTERED & TIDY
+==================================== */
+
+.dashboard-grid {
+    max-width: 900px;
+    margin: auto;
+}
+
+/* ====================================
+   CHART GRID FIX (NO MORE FULL WIDTH)
+==================================== */
+
+.charts-grid {
+    max-width: 900px;
+    margin: 15px auto;
+}
+
+/* ====================================
+   BAR CHART SHRINK ON MOBILE
+==================================== */
+
+@media (max-width: 768px) {
+
+    /* Center everything */
+    .charts-grid, .dashboard-grid, .welcome-inner {
+        width: 95%;
+        margin: auto;
+    }
+
+    /* Bar chart NOT full width now */
+    .chart-card {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto 15px auto;
+    }
+
+    /* Reduce chart size */
+    #userBarChart {
+        width: 80% !important;
+        margin: auto;
+    }
+}
+
+/* ====================================
+   PIE CHART CENTERING
+==================================== */
+
+#roleChart {
+    width: 85% !important;
+    margin: auto;
+    display: block;
+}/* ========================================================
+   1. GLOBAL CONTAINER WIDTH FIX (makes layout centered)
+======================================================== */
+
+.dashboard-container {
+    max-width: 980px;
+    margin: auto;
+    width: 100%;
+}
+
+main.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title,
+.welcome,
+.dashboard-grid,
+.charts-grid,
+.table-wrap {
+    width: 100%;
+    max-width: 980px;
+}
+
+/* ========================================================
+   2. TOP BAR FIX — Looks premium now
+======================================================== */
+
+.mobile-header {
+    height: 70px;
+    padding: 0 20px;
+    justify-content: space-between;
+}
+
+.mobile-header h2 {
+    font-size: 18px;
+    letter-spacing: 0.3px;
+}
+
+/* ========================================================
+   3. STAT CARDS — Keep them in 2 rows, NOT stretched
+======================================================== */
+
+.dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    justify-content: center;
+}
+
+.stat-card {
+    min-width: 150px;
+    padding: 15px;
+}
+
+/* ========================================================
+   4. CHART FIX — Reduce bar chart width
+======================================================== */
+
+.chart-card {
+    width: 100%;
+    max-width: 880px;
+}
+
+#userBarChart {
+    width: 70% !important;
+    margin: auto;
+}
+
+#roleChart {
+    width: 75% !important;
+    margin: auto;
+}
+
+/* ========================================================
+   5. MOBILE BALANCE FIX — Avoid congestion + emptiness
+======================================================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    .chart-card {
+        height: 260px;
+        padding: 12px;
+    }
+
+    #userBarChart {
+        width: 80% !important;
+        margin: auto;
+    }
+
+    #roleChart {
+        width: 85% !important;
+    }
+
+    .table-wrap {
+        padding: 12px;
+    }
+
+    .dept-table {
+        font-size: 12px;
+        min-width: 480px;
+    }
+
+    /* reduce tall empty space */
+    main.main {
+        padding-bottom: 20px;
+    }
+}
+
+/* ============================================================
+    FINAL MOBILE-ONLY RESPONSIVENESS (STARTING AT 992px)
+============================================================ */
+
+/*
+    1. STRUCTURAL OVERHAUL: SIDEBAR TO TOP NAV
+    This block activates on screens 992px and smaller.
+*/
+@media (max-width: 992px) {
+    
+    /* Body & Main Content Fixes */
+    body {
+        /* Allows content to stack top-down */
+        display: block; 
+    }
+    
+    .main {
+        /* Remove desktop left margin */
+        margin-left: 0; 
+        width: 100%;
+        /* Push content down below the fixed header (70px height + 20px padding) */
+        padding-top: calc(var(--mobile-header-height) + 20px); 
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+    
+    /* Show Mobile Header (The visible top bar) */
+    .mobile-header {
+        display: flex;
+    }
+
+    /* Transform Sidebar into Collapsible Menu */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        top: var(--mobile-header-height); /* Position it under the visible header */
+        position: fixed;
+        transform: translateY(-100%); /* Start hidden */
+        transition: transform 0.3s ease;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+        display: block; /* Allows list items to stack */
+    }
+
+    .sidebar.active {
+        transform: translateY(0); /* Slide down when toggled */
+    }
+    
+    /* Mobile Menu Item Styling */
+    .sidebar-logo { 
+        display: none; 
+    }
+    
+    .sidebar-nav a {
+        padding: 12px 20px;
+        border-left: none; /* Remove vertical bar from left */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .sidebar-nav a.active {
+        border-left: none;
+        background: rgba(0, 123, 255, 0.2); /* Subtle active background on mobile menu */
+    }
+}
+
+/*
+    2. CONTENT SCALING FIX (Table and Chart Alignment)
+*/
+@media (max-width: 768px) {
+    
+    /* Stat Cards: Allow more vertical space by reducing padding */
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    /* Charts: Force Stacking */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Charts: Reduce overall size for better screen fit */
+    .chart-card {
+        height: 320px;
+        padding: 15px;
+    }
+
+    .chart-card canvas {
+        height: 200px !important;
+    }
+    
+    /* Table: Ensures internal scrollbar appears and doesn't push the screen */
+    .table-wrap {
+        /* Overridden the max-width: 900px set on the main content blocks */
+        max-width: 100%; 
+        padding: 15px 5px; /* Reduce horizontal padding inside the wrap */
+    }
+
+    .dept-table {
+        /* The min-width is necessary to prevent data collapse, but overflow:auto handles the scroll */
+        min-width: 600px;
+        font-size: 13px;
+    }
+    
+    /* Action Controls Stacking */
+    .user-action-header,
+    .action-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+}
+
+/* Extra Small Mobile Fixes (Sub 480px) */
+@media (max-width: 480px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Stack all stat cards vertically */
+    }
+    
+    .stat-value {
+        font-size: 30px;
+    }
+    
+    .charts-grid {
+        gap: 10px;
+    }
+    
+    .chart-card {
+        height: 280px;
+    }
+    
+    .chart-card canvas {
+        height: 160px !important;
+    }
+}/* ============================================================
+    ADMIN DASHBOARD - FINAL REFINED TWO-TONE PROFESSIONAL THEME
+    (Primary Color Sidebar + Structural Clarity)
+============================================================ */
+
+/* --- ROOT VARIABLES & BASE --- */
+:root {
+    --primary-color: #0077b6; /* Classic Deep Blue - Institutional */
+    --accent-color: #2ecc71; /* Emerald Green for Success */
+    --background-light: #f4f7f9; /* Light Content Background */
+    --sidebar-color: #005f99; /* DEEP PRIMARY BLUE FOR SIDEBAR */
+    --card-light: #ffffff; 
+    --text-dark: #2c3e50; 
+    --text-muted: #7f8c8d; 
+    --shadow-soft: 0 4px 10px rgba(0, 0, 0, 0.08); 
+    --border-radius: 0; 
+    --sidebar-width: 260px;
+    --mobile-header-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex; 
+    overflow-x: hidden; 
+}
+
+/* --- ANIMATION BASE (Minimal/Fast) --- */
+.animated-element {
+    transition: all 0.2s ease-in-out;
+}
+
+/* ============================================================
+    1. DESKTOP SIDEBAR (PRIMARY COLOR HIGH-IMPACT)
+============================================================ */
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--sidebar-color); /* DEEP BLUE */
+    padding: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    transition: left 0.3s ease; 
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo/Header Area - High Contrast */
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: white; /* White text on blue header */
+    background: #004f85; /* Slightly darker header bar */
+    padding: 20px;
+    margin-bottom: 0;
+    border-bottom: 2px solid var(--accent-color); /* Bright accent divider */
+}
+
+.sidebar-nav { list-style: none; padding: 0; }
+.sidebar-nav li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+.sidebar-nav a {
+    display: block;
+    padding: 14px 20px;
+    color: #e5f1ff; /* Light blue text for contrast */
+    border-left: 4px solid transparent;
+    text-decoration: none;
+    transition: 0.25s;
+    font-weight: 600;
+}
+
+.sidebar-nav a:hover {
+    background: #0077b6; /* Lighter shade of blue on hover */
+    color: white;
+}
+
+.sidebar-nav a.active {
+    background: var(--card-light); /* WHITE active background */
+    border-left-color: var(--accent-color); /* Green accent bar */
+    color: var(--primary-color); /* Blue text */
+    font-weight: 700;
+}
+
+/* LOGOUT */
+.sidebar-footer {
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.logout-link {
+    color: #ff5252; /* Red accent on dark background */
+    border: 1px solid #ff5252;
+    text-align: center;
+    padding: 10px;
+    margin: 0 20px;
+    display: block;
+    font-weight: 600;
+}
+.logout-link:hover { background: #ff5252; color: white; }
+
+
+/* ============================================================
+    2. MAIN CONTENT & COMPONENT REFINEMENTS
+============================================================ */
+
+.main {
+    margin-left: var(--sidebar-width); 
+    padding: 30px;
+    flex-grow: 1;
+    width: calc(100% - var(--sidebar-width));
+    transition: margin-left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    overflow: hidden; 
+}
+
+/* WELCOME CARD - Standalone Look */
+.welcome-inner {
+    background: var(--card-light);
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Lighter shadow */
+    border-left: 4px solid var(--primary-color);
+    border: 1px solid #e0e6eb; /* Defined border */
+}
+
+/* STAT CARDS - Visual Pop */
+.stat-card {
+    background: var(--card-light);
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e0e6eb;
+    border-left: 4px solid var(--primary-color); /* Strong indicator */
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); border-color: var(--primary-color); }
+.stat-value { font-size: 32px; font-weight: 800; color: var(--primary-color); }
+
+/* CHARTS - Subtle Shadow Distinction */
+.chart-card {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Less dramatic shadow than stats */
+    border: 1px solid #e0e6eb;
+}
+
+/* TABLE HEADER */
+.dept-table th { background: #f0f7ff; color: var(--primary-color); border: 1px solid #d5dbd8; }
+
+
+/* ============================================================
+    3. MOBILE HYBRID FIX (Final Structural Logic)
+============================================================ */
+
+.mobile-header {
+    display: none;
+    background: var(--sidebar-color); /* Dark primary blue */
+    color: white;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: var(--mobile-header-height);
+    z-index: 1000;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+.mobile-header h2 { color: white; font-size: 20px; } /* White text on dark header */
+
+@media (max-width: 992px) {
+    body { display: block; }
+    .mobile-header { display: flex; }
+    
+    .sidebar {
+        width: 100%; height: auto; top: var(--mobile-header-height); 
+        position: fixed; transform: translateY(-100%);
+    }
+
+    .sidebar.active { transform: translateY(0); }
+    
+    .sidebar-logo { display: none; } 
+    
+    /* Reposition Main Content */
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding-top: calc(var(--mobile-header-height) + 20px); 
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    /* Mobile Menu Link Fixes */
+    .sidebar-nav a { border-left: none; }
+    .sidebar-nav a.active { background: #0077b6; color: white; }
+    
+    /* Chart and Grid Stacking */
+    .charts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .stat-value { font-size: 28px; }
+    .table-wrap { padding: 10px 5px; }
+    .dept-table { min-width: 550px; } /* Ensure table scroll on mobile */
+    .main { padding-left: 10px; padding-right: 10px; }
+}
+/* ============================================================
+    FINAL MOBILE FIXES (Chart Size Reduction)
+============================================================ */
+
+/* ... (Keep existing code above this section) ... */
+
+@media (max-width: 992px) {
+    /* ... (Keep existing structural code for sidebar/main layout) ... */
+    
+    /* Chart and Grid Stacking */
+    .charts-grid { 
+        grid-template-columns: 1fr;
+        gap: 15px; /* Reduce gap slightly */
+    }
+
+    .chart-card {
+        /* CRITICAL FIX: Reduce the overall height of the chart card */
+        height: 300px; 
+        padding: 15px; /* Tighter padding */
+    }
+    
+    /* Ensure the canvas respects the new compact height */
+    .chart-card canvas {
+        height: 200px !important; /* Smaller canvas height on mobile */
+    }
+
+    /* ... (Keep remaining code the same) ... */
+}
+
+/* Extra Small Mobile Fixes (Sub 480px) */
+@media (max-width: 480px) {
+    /* ... (Keep existing code above this section) ... */
+    
+    .chart-card {
+        /* Further reduction on very small screens */
+        height: 250px;
+    }
+    
+    .chart-card canvas {
+        height: 150px !important; /* Minimal height for smallest phones */
+    }
+
+    /* ... (Keep remaining code the same) ... */
+}

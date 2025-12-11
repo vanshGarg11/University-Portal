@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/src/css/login.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="otp-box">
+
+    <h2 class="otp-title">Verify OTP</h2>
+
+    <form action="/auth/verify-otp" method="POST">
+      <input type="hidden" name="email" value="<%= email %>">
+
+      <label>OTP</label>
+      <input type="text" name="otp" placeholder="Enter OTP" required>
+
+      <button class="otp-btn">Verify</button>
+
+      <% if (error) { %>
+        <p class="auth-error"><%= error %></p>
+      <% } %>
+    </form>
+
+  </div>
+</div>
+</body>
+</html>

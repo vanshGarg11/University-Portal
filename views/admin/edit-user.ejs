@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Edit User</title>
+
+  <!-- ICONS -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- GLOBAL ADMIN THEME -->
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <link rel="stylesheet" href="/src/css/admin-create-department.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <%- include("../partials/admin-sidebar", { active: "users" }) %>
+
+  <!-- BACK BUTTON -->
+  <div class="back-btn-side">
+      <a href="/admin/users" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+  </div>
+
+  <main class="main">
+
+      <!-- HEADER BOX -->
+      <div class="page-center page-title-box">
+          <h1 class="page-title-header">
+              <i class="fa-solid fa-user-pen"></i> Edit User
+          </h1>
+
+          <p class="page-subtext">
+              Update the existing user's information.
+          </p>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="page-center">
+          <div class="form-card pointer-glow">
+
+              <form action="/admin/users/edit/<%= user._id %>" 
+                    method="POST" 
+                    class="form-grid">
+
+                  <!-- NAME -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-user"></i> Name</label>
+                      <input 
+                          type="text"
+                          name="name"
+                          value="<%= user.name %>"
+                          placeholder="Enter name"
+                          required
+                      >
+                  </div>
+
+                  <!-- EMAIL -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-envelope"></i> Email</label>
+                      <input 
+                          type="email"
+                          name="email"
+                          value="<%= user.email %>"
+                          placeholder="Enter email"
+                          required
+                      >
+                  </div>
+
+                  <!-- ROLE -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-user-shield"></i> Role</label>
+                      <select name="role" required>
+                          <option value="Admin"     <%= user.role === 'Admin' ? 'selected' : '' %>>Admin</option>
+                          <option value="HOD"       <%= user.role === 'HOD' ? 'selected' : '' %>>HOD</option>
+                          <option value="Professor" <%= user.role === 'Professor' ? 'selected' : '' %>>Professor</option>
+                          <option value="Student"   <%= user.role === 'Student' ? 'selected' : '' %>>Student</option>
+                      </select>
+                  </div>
+
+                  <!-- DEPARTMENT -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-building-columns"></i> Department</label>
+                      <select name="department">
+                          <option value="">No Department</option>
+
+                          <% departments.forEach(d => { %>
+                              <option
+                                  value="<%= d._id %>"
+                                  <%= user.department && user.department.toString() === d._id.toString() ? "selected" : "" %>
+                              >
+                                  <%= d.name %>
+                              </option>
+                          <% }) %>
+                      </select>
+                  </div>
+
+                  <!-- SUBMIT -->
+                  <button class="btn-primary full-width">
+                      <i class="fa-solid fa-floppy-disk"></i> Update User
+                  </button>
+
+              </form>
+
+          </div>
+      </div>
+
+  </main>
+
+</body>
+</html>

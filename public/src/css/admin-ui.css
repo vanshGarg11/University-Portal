@@ -1,0 +1,213 @@
+/* -----------------------------------------
+   RESET + BASE
+----------------------------------------- */
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    color: #222;
+}
+
+/* -----------------------------------------
+   SIDEBAR
+----------------------------------------- */
+.sidebar {
+    width: 260px;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    background: #1e1e25;
+    color: #fff;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo {
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-nav li { margin-bottom: 10px; }
+
+.sidebar-nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #c8c8d2;
+    text-decoration: none;
+    transition: 0.15s ease;
+    font-size: 15px;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+.sidebar-nav a.active {
+    background: linear-gradient(90deg, rgba(74,108,247,0.14), rgba(74,108,247,0.06));
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(74,108,247,0.12);
+}
+
+/* Logout */
+.logout-link {
+    color: #ff6b6b;
+    text-decoration: none;
+    margin-top: auto;
+    font-weight: 600;
+}
+
+/* -----------------------------------------
+   MAIN CONTENT WRAPPER
+----------------------------------------- */
+.main {
+    margin-left: 260px;
+    padding: 30px 40px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f8f9fb, #f3f4f8);
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* -----------------------------------------
+   BUTTONS
+----------------------------------------- */
+.btn {
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: #4A6CF7;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(74,108,247,0.15);
+    border: none;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* -----------------------------------------
+   INPUT + SELECT
+----------------------------------------- */
+.input-search {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #dde1eb;
+    width: 300px;
+    background: #fff;
+}
+
+.select-filter {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #dde1eb;
+}
+
+/* -----------------------------------------
+   POINTER GLOW
+----------------------------------------- */
+.pointer-glow {
+    position: relative;
+    overflow: visible;
+}
+
+.pointer-glow::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 8px;
+    width: 6px;
+    height: calc(100% - 16px);
+    border-radius: 8px;
+    background: linear-gradient(180deg,#5a84ff,#3060ff);
+    box-shadow: 0 6px 18px rgba(58,99,255,0.18);
+}
+
+/* -----------------------------------------
+   FORM PAGE CENTERING
+----------------------------------------- */
+.page-center {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.center-form-box {
+    width: 540px;
+    background: #fff;
+    padding: 30px 42px;
+    border-radius: 14px;
+    margin-top: 40px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+.center-form-box.pointer-glow::before {
+    left: 12px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dde1eb;
+    background: #f9f9fc;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+textarea { height: 110px; }
+
+.full-width { width: 100%; }
+
+.form-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.pointer-glow::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 20px;
+    width: 6px;
+    height: calc(100% - 40px);
+    border-radius: 8px;
+    background: linear-gradient(180deg,#5a84ff,#3060ff);
+    box-shadow: 0 6px 18px rgba(58,99,255,0.18);
+}

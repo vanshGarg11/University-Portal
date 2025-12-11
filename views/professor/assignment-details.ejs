@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Assignment - University Portal</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/src/css/professor-dashboard.css" />
+  <link rel="stylesheet" href="/src/css/review-assignment.css" />
+</head>
+
+<body>
+  <div class="layout" id="appLayout">
+    <%- include("../partials/professor-sidebar", { active: 'assignments' }) %>
+
+    <main class="main-container" id="mainContainer">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <button id="menuToggle" class="mobile-menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="top-right">
+          <button id="themeToggle" class="icon-btn" title="Settings">
+            <i class="fas fa-cog"></i>
+          </button>
+          <a href="/professor/profile" class="profile-box">
+            <% if (user && user.profilePhoto) { %>
+              <img src="/uploads/profiles/<%= user.profilePhoto %>" alt="<%= user.name %>" class="profile-avatar">
+            <% } else { %>
+              <i class="fas fa-user-circle"></i>
+            <% } %>
+            <span><%= user ? user.name : 'Professor' %></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Review Assignment Page -->
+      <div class="review-page">
+
+        <!-- Header Section -->
+        <div class="review-header-section">
+          <a href="/professor/dashboard" class="btn-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+          </a>
+          
+          <div class="breadcrumb-nav">
+            <span>Assignments</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="active">Review</span>
+          </div>
+        </div>
+
+        <div class="review-title-bar">
+          <div class="title-content">
+            <div class="title-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="title-info">
+              <h1>Review Assignment</h1>
+              <p>Submitted by <%= assignment.student.name %></p>
+            </div>
+          </div>
+          <div class="status-badge-lg <%= assignment.status.toLowerCase() %>">
+            <i class="fas fa-<%= assignment.status === 'Submitted' ? 'clock' : assignment.status === 'Approved' ? 'check-circle' : 'times-circle' %>"></i>
+            <span><%= assignment.status %></span>
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <% if (query && query.error) { %>
+          <div class="alert-box error">
+            <div class="alert-icon">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <div class="alert-content">
+              <strong>Error</strong>
+              <p><%= query.error %></p>
+            </div>
+            <button class="alert-dismiss" onclick="this.parentElement.remove()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        <% } %>
+
+        <% if (query && query.success) { %>
+          <div class="alert-box success">
+            <div class="alert-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="alert-content">
+              <strong>Success</strong>
+              <p><%= query.success %></p>
+            </div>
+            <button class="alert-dismiss" onclick="this.parentElement.remove()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        <% } %>
+
+        <!-- Action Banner -->
+        <% if (assignment.status === 'Submitted') { %>
+          <div class="action-banner">
+            <div class="banner-text">
+              <i class="fas fa-info-circle"></i>
+              <span>This assignment is pending review. Take action below:</span>
+            </div>
+            <div class="banner-actions">
+              <button class="btn-action btn-approve" onclick="showApproveModal()">
+                <i class="fas fa-check"></i>
+                Approve
+              </button>
+              <button class="btn-action btn-reject" onclick="showRejectModal()">
+                <i class="fas fa-times"></i>
+                Reject
+              </button>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="status-banner <%= assignment.status.toLowerCase() %>">
+            <div class="status-banner-icon">
+              <i class="fas fa-<%= assignment.status === 'Approved' ? 'check-circle' : 'times-circle' %>"></i>
+            </div>
+            <div class="status-banner-text">
+              <h3>Assignment <%= assignment.status %></h3>
+              <p>This submission has been reviewed and is now <%= assignment.status.toLowerCase() %>.</p>
+              <% if (assignment.signature) { %>
+                <div class="signature-badge">
+                  <i class="fas fa-signature"></i>
+                  Signed by <%= assignment.signature %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% } %>
+
+        <!-- Main Grid -->
+        <div class="review-grid">
+
+          <!-- Left: Details -->
+          <aside class="sidebar-details">
+
+            <!-- Student Info -->
+            <div class="info-box">
+              <div class="info-box-header">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Student Details</h3>
+              </div>
+              <div class="info-box-body">
+                <div class="info-row">
+                  <span class="info-key">Name</span>
+                  <span class="info-val"><%= assignment.student.name %></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-key">Email</span>
+                  <span class="info-val"><%= assignment.student.email %></span>
+                </div>
+                <% if (assignment.student.phone) { %>
+                  <div class="info-row">
+                    <span class="info-key">Phone</span>
+                    <span class="info-val"><%= assignment.student.phone %></span>
+                  </div>
+                <% } %>
+              </div>
+            </div>
+
+            <!-- Assignment Info -->
+            <div class="info-box">
+              <div class="info-box-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Assignment Details</h3>
+              </div>
+              <div class="info-box-body">
+                <div class="info-row">
+                  <span class="info-key">Title</span>
+                  <span class="info-val"><strong><%= assignment.title %></strong></span>
+                </div>
+                <div class="info-row">
+                  <span class="info-key">Category</span>
+                  <span class="info-val"><%= assignment.category || "General" %></span>
+                </div>
+                <% if (assignment.description) { %>
+                  <div class="info-row">
+                    <span class="info-key">Description</span>
+                    <span class="info-val"><%= assignment.description %></span>
+                  </div>
+                <% } %>
+                <div class="info-row">
+                  <span class="info-key">Submitted</span>
+                  <span class="info-val">
+                    <%= new Date(assignment.createdAt).toLocaleDateString('en-US', { 
+                      month: 'short', day: 'numeric', year: 'numeric' 
+                    }) %> at <%= new Date(assignment.createdAt).toLocaleTimeString('en-US', { 
+                      hour: 'numeric', minute: '2-digit', hour12: true 
+                    }) %>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- History -->
+            <% if (assignment.history && assignment.history.length > 0) { %>
+              <div class="info-box">
+                <div class="info-box-header">
+                  <i class="fas fa-history"></i>
+                  <h3>Review History</h3>
+                </div>
+                <div class="info-box-body">
+                  <div class="history-timeline">
+                    <% assignment.history.forEach((item, index) => { %>
+                      <div class="timeline-event <%= item.action.toLowerCase() %>">
+                        <div class="event-marker"></div>
+                        <div class="event-content">
+                          <div class="event-top">
+                            <strong><%= item.action %></strong>
+                            <span class="event-time">
+                              <%= new Date(item.date).toLocaleDateString('en-US', { 
+                                month: 'short', day: 'numeric' 
+                              }) %>
+                            </span>
+                          </div>
+                          <% if (item.reviewer && item.reviewer.name) { %>
+                            <p class="event-reviewer">by <%= item.reviewer.name %></p>
+                          <% } %>
+                          <% if (item.remark) { %>
+                            <div class="event-remark">
+                              <%= item.remark %>
+                            </div>
+                          <% } %>
+                        </div>
+                      </div>
+                    <% }) %>
+                  </div>
+                </div>
+              </div>
+            <% } %>
+
+          </aside>
+
+          <!-- Right: PDF Viewer -->
+          <section class="pdf-section">
+            <div class="pdf-wrapper">
+              <div class="pdf-toolbar">
+                <h3><i class="fas fa-file-pdf"></i> Document Preview</h3>
+                <a href="/professor/assignment/download/<%= assignment.fileUrl %>" class="btn-download-pdf" download>
+                  <i class="fas fa-download"></i>
+                  Download PDF
+                </a>
+              </div>
+              <div class="pdf-container">
+                <iframe
+                  src="/professor/assignment/view-pdf/<%= assignment.fileUrl %>"
+                  class="pdf-frame"
+                  title="Assignment Document">
+                </iframe>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <% if (assignment.status === 'Submitted') { %>
+    <!-- Approve Modal -->
+    <div class="modal-backdrop" id="approveModal">
+      <div class="modal-box">
+        <div class="modal-top">
+          <h3><i class="fas fa-check-circle"></i> Approve Assignment</h3>
+          <button class="btn-close-modal" onclick="closeApproveModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form action="/professor/assignment/<%= assignment._id %>/request-otp" method="POST" onsubmit="return validateApprove(event)">
+          <div class="modal-content">
+            <div class="form-field">
+              <label>Feedback (Optional)</label>
+              <textarea name="remark" rows="3" placeholder="Add positive feedback..."></textarea>
+            </div>
+            <div class="form-field">
+              <label>Digital Signature <span class="req">*</span></label>
+              <input type="text" name="signature" id="sigApprove" required placeholder="Your full name" />
+              <small>This will be recorded with your approval</small>
+            </div>
+          </div>
+          <div class="modal-bottom">
+            <button type="button" class="btn-cancel" onclick="closeApproveModal()">Cancel</button>
+            <button type="submit" class="btn-submit btn-approve-submit">
+              <i class="fas fa-paper-plane"></i>
+              Request OTP & Approve
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Reject Modal -->
+    <div class="modal-backdrop" id="rejectModal">
+      <div class="modal-box">
+        <div class="modal-top">
+          <h3><i class="fas fa-times-circle"></i> Reject Assignment</h3>
+          <button class="btn-close-modal" onclick="closeRejectModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form action="/professor/assignment/<%= assignment._id %>/reject" method="POST" onsubmit="return validateReject(event)">
+          <div class="modal-content">
+            <div class="form-field">
+              <label>Reason for Rejection <span class="req">*</span></label>
+              <textarea name="remark" id="remarkReject" rows="5" required placeholder="Explain what needs improvement..."></textarea>
+              <small>The student will receive this feedback</small>
+            </div>
+          </div>
+          <div class="modal-bottom">
+            <button type="button" class="btn-cancel" onclick="closeRejectModal()">Cancel</button>
+            <button type="submit" class="btn-submit btn-reject-submit">
+              <i class="fas fa-times"></i>
+              Reject Assignment
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  <% } %>
+
+  <script>
+    function showApproveModal() {
+      document.getElementById('approveModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeApproveModal() {
+      document.getElementById('approveModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function showRejectModal() {
+      document.getElementById('rejectModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRejectModal() {
+      document.getElementById('rejectModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function validateApprove(e) {
+      const sig = document.getElementById('sigApprove').value.trim();
+      if (sig.length < 3) {
+        alert('⚠️ Please enter a valid signature');
+        e.preventDefault();
+        return false;
+      }
+      return confirm('📧 An OTP will be sent to your email. Continue?');
+    }
+
+    function validateReject(e) {
+      const remark = document.getElementById('remarkReject').value.trim();
+      if (remark.length < 10) {
+        alert('⚠️ Please provide at least 10 characters');
+        e.preventDefault();
+        return false;
+      }
+      return confirm('❌ Are you sure you want to reject?');
+    }
+
+    // Close modals on backdrop click
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) {
+          m.classList.remove('show');
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    // Sidebar toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sidebar.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (window.innerWidth <= 768 && sidebar.classList.contains('active') &&
+              !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+            sidebar.classList.remove('active');
+          }
+        });
+      }
+
+      // Auto-dismiss alerts
+      setTimeout(() => {
+        document.querySelectorAll('.alert-box').forEach(a => {
+          a.style.animation = 'fadeOut 0.3s ease forwards';
+          setTimeout(() => a.remove(), 300);
+        });
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

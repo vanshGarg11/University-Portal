@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Departments</title>
+
+    <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+    <link rel="stylesheet" href="/src/css/admin-departments.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="mobile-header">
+    <button id="menuToggle">☰</button>
+    <h2>Admin Panel</h2>
+</div>
+
+<%- include("../partials/admin-sidebar", { active: "departments" }) %>
+
+<main class="main">
+
+    <!-- Page Header -->
+    <div class="welcome-inner page-alignment-container">
+        <h1 class="page-title-header">🏛 Department Management</h1>
+        <p class="page-subtext">View, search, and manage all academic departments.</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-container page-alignment-container">
+
+        <div class="search-filter-area">
+            <input id="searchInput" type="text" placeholder="Search by department name..." class="input-search">
+
+            <form method="GET" action="/admin/departments">
+                <select name="type" class="select-filter" onchange="this.form.submit()">
+                    <option value="All" <%= filterType === 'All' ? 'selected' : '' %>>All</option>
+                    <option value="UG" <%= filterType === 'UG' ? 'selected' : '' %>>UG</option>
+                    <option value="PG" <%= filterType === 'PG' ? 'selected' : '' %>>PG</option>
+                    <option value="Research" <%= filterType === 'Research' ? 'selected' : '' %>>Research</option>
+                </select>
+            </form>
+        </div>
+
+        <a href="/admin/departments/create" class="btn-primary">+ Create Department</a>
+    </div>
+
+    <!-- Table Section -->
+    <h2 class="section-title page-alignment-container">📦 Current Departments</h2>
+
+    <div class="table-wrap page-alignment-container">
+        <table class="dept-table" id="departmentTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Users</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (departments && departments.length) { %>
+                    <% departments.forEach(d => { %>
+                        <tr>
+                            <td><%= d.name %></td>
+                            <td><%= d.type %></td>
+                            <td><%= d.userCount || 0 %></td>
+
+                           <td class="actions-cell">
+
+    <a href="/admin/departments/edit/<%= d._id %>" class="action-btn edit">
+        <i class="fa-solid fa-pen-to-square"></i> Edit
+    </a>
+
+    <a href="/admin/departments/delete/<%= d._id %>" 
+       class="action-btn delete"
+       onclick="return confirm('Delete department?')">
+
+        <i class="fa-solid fa-trash"></i> Delete
+    </a>
+
+</td>
+
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="4" class="no-data">No departments found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination page-alignment-container">
+        <% for (let i = 1; i <= (totalPages || 1); i++) { %>
+            <a href="/admin/departments?page=<%= i %>&type=<%= filterType || 'All' %>" 
+               class="page-btn <%= currentPage === i ? 'active' : '' %>">
+                <%= i %>
+            </a>
+        <% } %>
+    </div>
+
+</main>
+
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const table = document.getElementById('departmentTable');
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', () => {
+            const q = searchInput.value.toLowerCase();
+            const rows = table.tBodies[0].rows;
+
+            for (let row of rows) {
+                const name = row.cells[0].textContent.toLowerCase();
+                row.style.display = name.includes(q) ? "" : "none";
+            }
+        });
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Assignments</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/src/css/professor-dashboard.css">
+  <link rel="stylesheet" href="/src/css/assignments.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <div class="layout" id="appLayout">
+
+    <!-- Sidebar -->
+    <%- include("../partials/professor-sidebar", { active: "assignments" }) %>
+
+    <!-- Main content -->
+    <main class="main-container" id="mainContainer">
+
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <button id="menuToggle" class="mobile-menu-btn">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="top-right">
+          <button id="themeToggle" class="icon-btn" title="Settings">
+            <i class="fas fa-cog"></i>
+          </button>
+          <a href="/professor/profile" class="profile-box">
+            <% if (user && user.profilePhoto) { %>
+              <img src="/uploads/profiles/<%= user.profilePhoto %>" alt="<%= user.name %>" class="profile-avatar">
+            <% } else { %>
+              <i class="fas fa-user-circle"></i>
+            <% } %>
+            <span><%= user ? user.name : 'Professor' %></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="header-left">
+          <div class="header-icon-wrapper">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="header-text">
+            <h1 class="page-title">All Assignments</h1>
+            <p class="page-subtitle">List of all assignments assigned to you</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignments Table -->
+      <div class="table-card assignments-table-card">
+        <div class="table-wrapper">
+          <table class="modern-table assignments-table">
+            <thead>
+              <tr>
+                <th><i class="fas fa-user-graduate"></i> STUDENT</th>
+                <th><i class="fas fa-file-alt"></i> TITLE</th>
+                <th><i class="fas fa-flag"></i> STATUS</th>
+                <th><i class="fas fa-calendar-alt"></i> SUBMITTED</th>
+                <th><i class="fas fa-cog"></i> ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (!assignments || assignments.length === 0) { %>
+                <tr>
+                  <td colspan="5">
+                    <div class="empty-state">
+                      <i class="fas fa-folder-open"></i>
+                      <p>No assignments found</p>
+                    </div>
+                  </td>
+                </tr>
+              <% } else { %>
+                <% assignments.forEach(a => { %>
+                  <tr>
+                    <!-- Student -->
+                    <td data-label="Student">
+                      <div class="student-info">
+                        <div class="student-avatar">
+                          <%= a.student.name.charAt(0).toUpperCase() %>
+                        </div>
+                        <div class="student-details">
+                          <strong class="student-name"><%= a.student.name %></strong>
+                          <span class="student-email"><%= a.student.email %></span>
+                        </div>
+                      </div>
+                    </td>
+
+                    <!-- Title -->
+                    <td data-label="Title">
+                      <strong><%= a.title || 'Untitled' %></strong>
+                    </td>
+
+                    <!-- Status -->
+                    <td data-label="Status">
+                      <% if (a.status === "Approved") { %>
+                        <span class="status-pill status-approved">
+                          <i class="fas fa-check-circle"></i>
+                          <span>Approved</span>
+                        </span>
+                      <% } else if (a.status === "Submitted") { %>
+                        <span class="status-pill status-pending">
+                          <i class="fas fa-clock"></i>
+                          <span>Pending</span>
+                        </span>
+                      <% } else { %>
+                        <span class="status-pill status-rejected">
+                          <i class="fas fa-times-circle"></i>
+                          <span>Rejected</span>
+                        </span>
+                      <% } %>
+                    </td>
+
+                    <!-- Submitted Date -->
+                    <td data-label="Submitted">
+                      <span class="date-cell assignments-date">
+                        <i class="fas fa-calendar-day"></i>
+                        <%= new Date(a.createdAt).toLocaleDateString() %>
+                      </span>
+                    </td>
+
+                    <!-- Action -->
+                    <td class="action-icons" data-label="Action">
+                      <a href="/professor/assignment/<%= a._id %>" class="btn-action assignments-view-btn">
+                        <span>View</span>
+                        <i class="fas fa-arrow-right"></i>
+                      </a>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuBtn = document.getElementById("menuToggle");
+      const sidebar = document.getElementById("sidebar");
+      const appLayout = document.getElementById("appLayout");
+
+      if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sidebar.classList.toggle("active");
+          appLayout.classList.toggle("menu-open");
+          document.body.style.overflow = sidebar.classList.contains("active") ? 'hidden' : '';
+        });
+
+        document.addEventListener("click", (e) => {
+          if (window.innerWidth <= 768 &&
+              sidebar.classList.contains("active") &&
+              !sidebar.contains(e.target) &&
+              !menuBtn.contains(e.target)) {
+            sidebar.classList.remove("active");
+            appLayout.classList.remove("menu-open");
+            document.body.style.overflow = '';
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768 && sidebar) {
+            sidebar.classList.remove("active");
+            appLayout.classList.remove("menu-open");
+            document.body.style.overflow = '';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

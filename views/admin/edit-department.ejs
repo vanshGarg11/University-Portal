@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Edit Department</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Global Admin Theme -->
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <link rel="stylesheet" href="/src/css/admin-create-department.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <%- include("../partials/admin-sidebar", { active: "departments" }) %>
+
+  <!-- BACK BUTTON (only this page) -->
+  <div class="back-btn-side">
+      <a href="/admin/departments" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back
+      </a>
+  </div>
+
+  <main class="main">
+
+      <!-- Header Box -->
+      <div class="page-center page-title-box">
+          <h1 class="page-title-header">
+              <i class="fa-solid fa-pen-to-square"></i> Edit Department
+          </h1>
+          <p class="page-subtext">
+              Update department details for your institution.
+          </p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="page-center">
+          <div class="form-card pointer-glow">
+
+              <form action="/admin/departments/edit/<%= department._id %>" 
+                    method="POST" 
+                    class="form-grid">
+
+                  <!-- Department Name -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-building-columns"></i> Department Name</label>
+                      <input 
+                          type="text" 
+                          name="name" 
+                          value="<%= department.name %>" 
+                          placeholder="Enter department name"
+                          required
+                      >
+                  </div>
+
+                  <!-- Program Type -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-layer-group"></i> Program Type</label>
+                      <select name="type" required>
+                          <option value="UG" <%= department.type === 'UG' ? 'selected' : '' %>>UG</option>
+                          <option value="PG" <%= department.type === 'PG' ? 'selected' : '' %>>PG</option>
+                          <option value="Research" <%= department.type === 'Research' ? 'selected' : '' %>>Research</option>
+                      </select>
+                  </div>
+
+                  <!-- Address -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-location-dot"></i> Address</label>
+                      <textarea 
+                          name="address"
+                          placeholder="Enter department address"
+                          required
+                      ><%= department.address %></textarea>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <button class="btn-primary full-width">
+                      <i class="fa-solid fa-floppy-disk"></i> Update Department
+                  </button>
+
+              </form>
+
+          </div>
+      </div>
+
+  </main>
+
+</body>
+</html>

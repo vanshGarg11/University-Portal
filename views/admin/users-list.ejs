@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Users</title>
+
+  <!-- Global Admin Theme -->
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <link rel="stylesheet" href="/src/css/admin-departments.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- MOBILE TOP BAR -->
+<div class="mobile-header">
+    <button id="menuToggle">☰</button>
+    <h2>Admin Panel</h2>
+</div>
+
+<%- include("../partials/admin-sidebar", { active: "users" }) %>
+
+<main class="main">
+
+    <!-- PAGE HEADER (NEW MATCHED STYLE) -->
+    <div class="welcome-inner page-alignment-container">
+        <h1 class="page-title-header">
+            👥 User Management
+        </h1>
+        <p class="page-subtext">
+            View, filter, and manage all registered users.
+        </p>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls-container page-alignment-container">
+
+        <div class="search-filter-area">
+            <input 
+                id="searchInput"
+                type="text"
+                placeholder="Search by name or email..."
+                class="input-search"
+            />
+
+            <form method="GET" action="/admin/users">
+                <select name="role" class="select-filter" onchange="this.form.submit()">
+                    <option value="All" <%= filterRole === 'All' ? 'selected' : '' %>>All Roles</option>
+                    <option value="Admin" <%= filterRole === 'Admin' ? 'selected' : '' %>>Admin</option>
+                    <option value="HOD" <%= filterRole === 'HOD' ? 'selected' : '' %>>HOD</option>
+                    <option value="Professor" <%= filterRole === 'Professor' ? 'selected' : '' %>>Professor</option>
+                    <option value="Student" <%= filterRole === 'Student' ? 'selected' : '' %>>Student</option>
+                </select>
+            </form>
+        </div>
+
+        <a href="/admin/users/create" class="btn-primary">
+            + Create User
+        </a>
+    </div>
+
+    <!-- TABLE TITLE -->
+    <h2 class="section-title page-alignment-container">📋 Users List</h2>
+
+    <!-- TABLE -->
+    <div class="table-wrap pointer-glow page-alignment-container">
+        <table class="dept-table" id="usersTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Department</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% if (users.length > 0) { %>
+                    <% users.forEach(u => { %>
+                        <tr>
+                            <td class="bold-cell"><%= u.name %></td>
+                            <td><%= u.email %></td>
+                            <td><%= u.role %></td>
+                            <td><%= u.department ? u.department.name : "—" %></td>
+
+                            <td class="actions-cell">
+
+                                <a href="/admin/users/edit/<%= u._id %>" class="action-btn edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Edit
+                                </a>
+
+                                <a 
+                                    href="/admin/users/delete/<%= u._id %>" 
+                                    class="action-btn delete"
+                                    onclick="return confirm('Delete user?')"
+                                >
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </a>
+
+                            </td>
+                        </tr>
+                    <% }) %>
+
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="no-data">No users found.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination page-alignment-container">
+        <% for (let i = 1; i <= (totalPages || 1); i++) { %>
+            <a href="/admin/users?page=<%= i %>&role=<%= filterRole %>"
+               class="page-btn <%= currentPage === i ? 'active' : '' %>">
+                <%= i %>
+            </a>
+        <% } %>
+    </div>
+
+</main>
+
+<!-- JS -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const table = document.getElementById("usersTable");
+
+    if (searchInput) {
+        searchInput.addEventListener("keyup", () => {
+            const q = searchInput.value.toLowerCase();
+            const rows = table.tBodies[0].rows;
+
+            for (let row of rows) {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(q) ? "" : "none";
+            }
+        });
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener("click", () => {
+            sidebar.classList.toggle("active");
+        });
+    }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+
+</body>
+</html>

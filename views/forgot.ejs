@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="/src/css/login.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+  <div class="auth-box" style="max-width:400px;margin:auto;">
+
+    <h2 class="auth-title">Forgot Password</h2>
+
+    <form action="/auth/forgot" method="POST">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter email" required>
+
+      <button class="auth-btn">Send OTP</button>
+
+      <% if (error) { %>
+        <p class="auth-error"><%= error %></p>
+      <% } %>
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>

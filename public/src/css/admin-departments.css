@@ -1,0 +1,304 @@
+/* ============================================================
+   ADMIN DEPARTMENTS PAGE - PERFECTLY MATCHED TO DASHBOARD THEME
+============================================================ */
+
+/* Base Variables */
+:root {
+    --primary-color: #0077b6;
+    --accent-color: #2ecc71;
+    --warning-color: #e74c3c;
+    --bg-light: #f4f7f9;
+    --text-dark: #2c3e50;
+    --text-muted: #7f8c8d;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    --max-width: 1050px;
+}
+
+/* Page Alignment Container */
+.page-alignment-container {
+    max-width: var(--max-width);
+    width: 100%;
+    margin: auto;
+}
+
+/* Page Title */
+.page-title-header {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+}
+
+.page-subtext {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Control Bar */
+.controls-container {
+    background: var(--card-bg);
+    border: 1px solid #dce3e8;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+}
+
+.search-filter-area {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+}
+
+.input-search,
+.select-filter {
+    padding: 10px 13px;
+    border: 1px solid #bdc3c7;
+    font-size: 15px;
+    flex-grow: 1;
+}
+
+/* Create Button */
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Section Title */
+.section-title {
+    margin: 25px auto 15px auto;
+    font-size: 22px;
+    font-weight: 700;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent-color);
+    color: var(--text-dark);
+}
+
+/* Table Container */
+.table-wrap {
+    background: var(--card-bg);
+    padding: 18px;
+    border: 1px solid #d6dfe6;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+/* Table */
+.dept-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+.dept-table thead th {
+    background: #eaf4ff;
+    padding: 14px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 15px;
+    border-bottom: 1px solid #dce3eb;
+}
+
+.dept-table tbody td {
+    padding: 14px;
+    border-bottom: 1px solid #e6ecef;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+/* FIX: Proper Actions Column Width */
+.dept-table th:nth-child(4),
+.dept-table td:nth-child(4) {
+    width: 180px;
+    text-align: center;
+}
+
+/* Edit/Delete Buttons */
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    min-width: 75px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.action-btn.edit {
+    background: #e3f3ff;
+    color: var(--primary-color);
+}
+
+.action-btn.delete {
+    background: #ffe5e5;
+    color: var(--warning-color);
+}
+
+/* Pagination */
+.pagination {
+    text-align: center;
+    margin: 30px auto 10px auto;
+}
+
+.page-btn {
+    padding: 6px 14px;
+    margin: 0 3px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.page-btn.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* ======================= MOBILE ======================= */
+@media (max-width: 768px) {
+    .controls-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-filter-area {
+        flex-direction: column;
+    }
+
+    .input-search,
+    .select-filter,
+    .btn-primary {
+        width: 100%;
+    }
+
+    .actions-cell {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+/* ============================================
+   FIXED ACTION BUTTONS WITH FONT AWESOME ICONS
+============================================ */
+
+.actions-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Edit */
+.action-btn.edit {
+    background: #e3f3ff;
+    color: var(--primary-color);
+    border: 1px solid #bfe3ff;
+}
+
+.action-btn.edit i {
+    color: var(--primary-color);
+}
+
+/* Delete */
+.action-btn.delete {
+    background: #ffe5e5;
+    color: #c0392b;
+    border: 1px solid #f5b7b1;
+}
+
+.action-btn.delete i {
+    color: #c0392b;
+}
+
+/* Fix Row Height */
+.dept-table td {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+/* ============================================
+   FIX: Reduce spacing in rows + compact buttons
+============================================ */
+
+/* Reduce table row height */
+.dept-table td {
+    padding: 10px 12px !important;   /* Much smaller */
+    vertical-align: middle;
+}
+
+/* Reduce header padding also */
+.dept-table th {
+    padding: 12px 12px !important;
+}
+
+/* Actions container spacing fix */
+.actions-cell {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;    /* Smaller gap */
+}
+
+/* Compact button style */
+.action-btn {
+    padding: 6px 10px;      /* Reduced size */
+    font-size: 14px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    line-height: 1;         /* SUPER IMPORTANT */
+}
+
+/* Edit */
+.action-btn.edit {
+    background: #e3f3ff;
+    color: var(--primary-color);
+    border: 1px solid #bfe3ff;
+}
+
+/* Delete */
+.action-btn.delete {
+    background: #ffe5e5;
+    color: #c0392b;
+    border: 1px solid #f5b7b1;
+}
+
+/* Icon sizes */
+.action-btn i {
+    font-size: 14px;
+}
+/* Make table body text bold */
+.dept-table tbody td {
+    font-weight: 600;   /* Semi-bold looks clean */
+    color: #2c3e50;     /* Dark blue for clarity */
+}
+

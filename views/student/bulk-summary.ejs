@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bulk Upload Summary</title>
+  <link rel="stylesheet" href="/src/css/student-dashboard.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135810.png" class="logo-icon">
+      Student Panel
+    </h2>
+
+    <a href="/student/dashboard" class="nav-item">🏠 Dashboard</a>
+    <a href="/student/upload" class="nav-item">📤 Upload Assignment</a>
+    <a href="/student/bulk-upload" class="nav-item active">📦 Bulk Upload</a>
+    <a href="/student/submitted" class="nav-item">📄 Submitted Work</a>
+
+    <a href="/student/profile" class="nav-item">👤 Profile</a>
+    <a href="/auth/logout" class="logout-button">Logout</a>
+  </aside>
+<!-- PDF Preview Modal -->
+<!-- PDF Preview Modal -->
+<div id="pdfModal" class="pdf-modal">
+  <div class="pdf-modal-content">
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <button onclick="zoomIn()">➕ Zoom In</button>
+      <button onclick="zoomOut()">➖ Zoom Out</button>
+      <button onclick="rotatePDF()">🔁 Rotate</button>
+      <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      <button onclick="openFullscreen()">⛶ Fullscreen</button>
+      <a id="downloadLink" href="#" download class="download-btn">⬇ Download</a>
+      <span class="close-btn" onclick="closePreview()">&times;</span>
+    </div>
+
+    <!-- PDF Viewer -->
+    <iframe id="pdfFrame" src="" frameborder="0"></iframe>
+
+  </div>
+</div>
+
+
+  <main class="main-container">
+
+    <h1 class="page-title">Bulk Upload Summary</h1>
+    <p class="batch-info">Batch ID: <%= batchId %></p>
+
+    <div class="summary-box">
+      <h3 class="section-title">Uploaded Assignments</h3>
+
+      <div class="summary-list">
+
+        <% if (assignments.length === 0) { %>
+            <p>No assignments found for this batch.</p>
+        <% } %>
+
+        <% assignments.forEach(a => { %>
+          <div class="summary-item">
+            <p class="file-name"><%= a.title %></p>
+            <p class="file-id">ID: <%= a._id %></p>
+            <a class="view-btn" href="/uploads/<%= a.fileUrl %>" target="_blank">
+   👁 View PDF
+</a>
+
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="summary-actions">
+      <a href="/student/bulk-upload" class="back-btn">Upload More</a>
+      <a href="/student/dashboard" class="back-btn">Go to Dashboard</a>
+    </div>
+
+  </main>
+
+</div>
+<script>
+let zoomLevel = 1;
+let rotation = 0;
+let darkMode = false;
+
+function openPreview(pdfUrl) {
+    const frame = document.getElementById("pdfFrame");
+    frame.src = pdfUrl;
+
+    document.getElementById("downloadLink").href = pdfUrl;
+
+    document.getElementById("pdfModal").style.display = "block";
+}
+
+function closePreview() {
+    document.getElementById("pdfModal").style.display = "none";
+    document.getElementById("pdfFrame").src = "";
+    zoomLevel = 1;
+    rotation = 0;
+}
+
+function zoomIn() {
+    zoomLevel += 0.1;
+    document.getElementById("pdfFrame").style.transform = `scale(${zoomLevel}) rotate(${rotation}deg)`;
+}
+
+function zoomOut() {
+    zoomLevel = Math.max(0.5, zoomLevel - 0.1);
+    document.getElementById("pdfFrame").style.transform = `scale(${zoomLevel}) rotate(${rotation}deg)`;
+}
+
+function rotatePDF() {
+    rotation = (rotation + 90) % 360;
+    document.getElementById("pdfFrame").style.transform = `scale(${zoomLevel}) rotate(${rotation}deg)`;
+}
+
+function toggleDarkMode() {
+    darkMode = !darkMode;
+    const frame = document.getElementById("pdfFrame");
+    frame.classList.toggle("dark-pdf", darkMode);
+}
+
+function openFullscreen() {
+    let modalContent = document.querySelector(".pdf-modal-content");
+    if (modalContent.requestFullscreen) modalContent.requestFullscreen();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+/* ================================================
+   FIX PAGE TITLE SPACING
+================================================ */
+
+.page-title-box {
+    max-width: 900px;
+    margin: 0 auto;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.page-title-header {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a2b3b;
+    margin-bottom: 8px; /* spacing fix */
+}
+
+.page-subtext {
+    font-size: 15px;
+    color: #7f8c8d;
+    margin-top: 5px;
+    margin-bottom: 30px; /* spacing below subtitle */
+}
+
+
+
+/* ================================================
+   FORM CARD FIX
+================================================ */
+.form-card {
+    width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 40px 55px;  /* ⬅ more padding for balance */
+    border-radius: 12px;
+    border: 1px solid #e0e6eb;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+/* left accent bar */
+.form-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 40px;           /* ⬅ moved down for spacing */
+    bottom: 40px;        /* ⬅ bottom match */
+    width: 6px;
+    background: #0066aa;
+    border-radius: 10px;
+}
+
+
+/* ================================================
+   FORM FIELDS IMPROVED
+================================================ */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1a2b3b;
+}
+
+/* consistent inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f8fbff;
+    border: 1px solid #cbd7e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0077b6;
+    box-shadow: 0 0 4px rgba(0,119,182,0.25);
+}
+
+textarea {
+    height: 140px;
+    resize: none;
+}
+
+
+/* ================================================
+   BUTTON FIX
+================================================ */
+.btn-primary.full-width {
+    width: 100%;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #0069b3;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary.full-width:hover {
+    background: #005896;
+    transform: translateY(-1px);
+}
+
+
+/* ================================================
+   MOBILE FIX
+================================================ */
+@media (max-width: 768px) {
+
+    .form-card {
+        width: 95%;
+        padding: 30px 20px;
+    }
+
+    .page-title-header {
+        font-size: 26px;
+    }
+}
+/* ================================================
+   BACK BUTTON (Top-left, clean, responsive)
+================================================ */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0069b3;
+    font-weight: 600;
+    font-size: 17px;
+    margin-bottom: 18px;
+    transition: 0.2s ease;
+}
+
+.back-btn i {
+    font-size: 22px;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    color: #004f85;
+    transform: translateX(-3px);
+}
+
+.back-btn:hover i {
+    color: #004f85;
+}
+
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .back-btn {
+        font-size: 18px;
+        margin-left: 5px;
+        margin-top: 10px;
+    }
+
+    .back-btn i {
+        font-size: 24px;
+    }
+}
+.back-btn-side {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.back-link {
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+    background: #005f99;
+    padding: 10px 14px;
+    display: inline-block;
+    border-radius: 6px;
+    border: 1px solid #0077b6;
+}
+
+.back-link:hover {
+    background: #0077b6;
+}

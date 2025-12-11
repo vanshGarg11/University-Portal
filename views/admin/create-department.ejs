@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Create Department</title>
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Global Admin UI + Page CSS -->
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <link rel="stylesheet" href="/src/css/admin-create-department.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+ <%- include("../partials/admin-sidebar") %>
+
+<!-- Back button shown ONLY on this page -->
+<div class="back-btn-side">
+    <a href="/admin/departments" class="back-link">
+        ← Back
+    </a>
+</div>
+
+
+  <main class="main">
+
+
+      <!-- Header Section — perfectly aligned like dashboard -->
+      <div class="page-center page-title-box">
+          <h1 class="page-title-header">
+            <i class="fa-solid fa-building-columns"></i> Create Department
+          </h1>
+          <p class="page-subtext">
+            Add a new academic department to your institution.
+          </p>
+      </div>
+
+      <!-- Main Form Box -->
+      <div class="page-center">
+          <div class="form-card pointer-glow">
+
+              <form action="/admin/departments/create" method="POST" class="form-grid">
+
+                  <!-- Department Name -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-pen-to-square"></i> Department Name</label>
+                      <input type="text" name="name" placeholder="Enter department name" required>
+                  </div>
+
+                  <!-- Program Type -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-layer-group"></i> Program Type</label>
+                      <select name="type" required>
+                          <option disabled selected>Select Type</option>
+                          <option value="UG">UG</option>
+                          <option value="PG">PG</option>
+                          <option value="Research">Research</option>
+                      </select>
+                  </div>
+
+                  <!-- Address -->
+                  <div class="form-group">
+                      <label><i class="fa-solid fa-location-dot"></i> Address</label>
+                      <textarea name="address" placeholder="Enter department address" required></textarea>
+                  </div>
+
+                  <button class="btn-primary full-width">
+                      <i class="fa-solid fa-circle-check"></i> Create Department
+                  </button>
+
+              </form>
+
+          </div>
+      </div>
+
+  </main>
+
+</body>
+</html>

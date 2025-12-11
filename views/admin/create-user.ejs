@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Create User</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Global Admin Theme -->
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <link rel="stylesheet" href="/src/css/admin-create-department.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<%- include("../partials/admin-sidebar") %>
+
+<main class="main">
+
+
+    <!-- Page Header -->
+    <div class="page-center page-title-box">
+        <h1 class="page-title-header">
+            <i class="fa-solid fa-user-plus"></i> Create User
+        </h1>
+        <p class="page-subtext">
+            Add a new user to the institution.
+        </p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="page-center">
+        <div class="form-card pointer-glow">
+
+            <form action="/admin/users/create" method="POST" class="form-grid">
+
+                <!-- Name -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Name</label>
+                    <input type="text" name="name" placeholder="Enter name" required>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" name="email" placeholder="Enter email" required>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <!-- Role -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user-shield"></i> Role</label>
+                    <select name="role" required>
+                        <option disabled selected>Select Role</option>
+                        <option value="Admin">Admin</option>
+                        <option value="HOD">HOD</option>
+                        <option value="Professor">Professor</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+
+                <!-- Department -->
+                <div class="form-group">
+                    <label><i class="fa-solid fa-building-columns"></i> Department</label>
+                    <select name="department">
+                        <option value="">No Department</option>
+                        <% departments.forEach(d => { %>
+                            <option value="<%= d._id %>"><%= d.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <!-- Submit -->
+                <button class="btn-primary full-width">
+                    <i class="fa-solid fa-circle-check"></i> Create User
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

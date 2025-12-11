@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bulk Upload Assignments</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/src/css/student-dashboard.css">
+    <link rel="stylesheet" href="/src/css/student-upload.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="layout" id="appLayout">
+
+    <%- include('../partials/sidebar', { active: 'bulk' }) %>
+
+    <main class="main-container" id="mainContainer">
+<div class="top-bar">
+    <button id="menuToggle" class="mobile-menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="top-right">
+        <button id="themeToggle" class="icon-btn">
+            <i class="fas fa-sun"></i>
+        </button>
+
+        <a href="/student/profile" class="profile-box">
+            <% if (user.profilePhoto) { %>
+                <img src="/uploads/profiles/<%= user.profilePhoto %>" 
+                     alt="<%= user.name %>" 
+                     class="profile-avatar" />
+            <% } else { %>
+                <i class="fas fa-user-circle"></i>
+            <% } %>
+            <span><%= user.name %></span>
+        </a>
+    </div>
+</div>
+
+
+        <!-- Enhanced Header for Bulk Upload -->
+        <div class="page-header-enhanced">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="header-icon-wrapper">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="header-text">
+                        <h1 class="page-title">Bulk Upload Assignments</h1>
+                        <p class="page-subtitle">Upload multiple assignments at once</p>
+                    </div>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-mini">
+                        <div class="stat-mini-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="stat-mini-content">
+                            <span class="stat-mini-value">PDF Only</span>
+                            <span class="stat-mini-label">Accepted Format</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-mini">
+                        <div class="stat-mini-icon">
+                            <i class="fas fa-copy"></i>
+                        </div>
+                        <div class="stat-mini-content">
+                            <span class="stat-mini-value">Up to 5</span>
+                            <span class="stat-mini-label">Files at Once</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-mini">
+                        <div class="stat-mini-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-mini-content">
+                            <span class="stat-mini-value">10 MB Each</span>
+                            <span class="stat-mini-label">Max File Size</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <% if (error) { %>
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span><%= error %></span>
+            </div>
+        <% } %>
+
+        <div class="upload-container">
+            <form class="upload-form" action="/student/bulk-upload" method="POST" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="description">
+                        <i class="fas fa-align-left"></i>
+                        Description (Common for All)
+                    </label>
+                    <textarea id="description" name="description" rows="5" placeholder="This description will apply to all uploaded files..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">
+                            <i class="fas fa-folder"></i>
+                            Category
+                        </label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Assignment">Assignment</option>
+                            <option value="Thesis">Thesis</option>
+                            <option value="Report">Report</option>
+                            <option value="Project">Project</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group file-upload-group">
+                    <label for="files">
+                        <i class="fas fa-files"></i>
+                        Select Multiple PDF Files (Up to 5)
+                    </label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="files" name="files" accept=".pdf" multiple required>
+                        <label for="files" class="file-label">
+                            <i class="fas fa-layer-group"></i>
+                            <span class="file-text">Choose multiple PDF files (Max 5)</span>
+                        </label>
+                    </div>
+                    <small class="form-hint">Select up to 5 PDF files. Each file max 10MB.</small>
+                    <div id="file-list" class="file-list"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        Upload All Files
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuToggle");
+    const layout = document.getElementById("appLayout");
+    const mainContainer = document.getElementById("mainContainer");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Mobile Menu Toggle
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle("active");
+            layout.classList.toggle("menu-open");
+        });
+    }
+
+    // Close Sidebar when clicking outside
+    if (mainContainer && sidebar) {
+        mainContainer.addEventListener("click", () => {
+            if (sidebar.classList.contains("active")) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    if (layout && sidebar) {
+        layout.addEventListener("click", (e) => {
+            if (
+                sidebar.classList.contains("active") && 
+                !sidebar.contains(e.target) && 
+                !menuBtn.contains(e.target)
+            ) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+    }
+
+    // Dark Mode Toggle
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDarkMode = document.body.classList.contains("dark-mode");
+            themeToggle.innerHTML = isDarkMode 
+                ? '<i class="fas fa-moon"></i>' 
+                : '<i class="fas fa-sun"></i>';
+        });
+    }
+
+    // ESC key to close sidebar
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar && sidebar.classList.contains("active")) {
+            sidebar.classList.remove("active");
+            layout.classList.remove("menu-open");
+        }
+    });
+
+    // Multiple File Input Preview
+    const fileInput = document.getElementById('files');
+    const fileText = document.querySelector('.file-text');
+    const fileListContainer = document.getElementById('file-list');
+    
+    if (fileInput && fileText && fileListContainer) {
+        fileInput.addEventListener('change', function() {
+            fileListContainer.innerHTML = '';
+            
+            if (this.files && this.files.length > 0) {
+                const fileCount = this.files.length;
+                const maxFiles = 5;
+                
+                if (fileCount > maxFiles) {
+                    alert(`You can only upload up to ${maxFiles} files at once!`);
+                    this.value = '';
+                    fileText.innerHTML = '<i class="fas fa-layer-group"></i> Choose multiple PDF files (Max 5)';
+                    return;
+                }
+                
+                fileText.innerHTML = `<i class="fas fa-check-circle"></i> ${fileCount} file(s) selected`;
+                
+                // Display file list
+                Array.from(this.files).forEach((file, index) => {
+                    const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <div class="file-item-content">
+                            <i class="fas fa-file-pdf"></i>
+                            <span class="file-name">${index + 1}. ${file.name}</span>
+                            <span class="file-size">(${fileSize} MB)</span>
+                        </div>
+                    `;
+                    fileListContainer.appendChild(fileItem);
+                });
+            } else {
+                fileText.innerHTML = '<i class="fas fa-layer-group"></i> Choose multiple PDF files (Max 5)';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

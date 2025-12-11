@@ -1,0 +1,31 @@
+<aside class="sidebar" id="sidebar">
+    <!-- Logo -->
+    <div class="logo">
+        <i class="fas fa-university"></i>
+        <span>University</span>
+    </div>
+
+    <!-- Navigation with Logout Inside -->
+    <nav class="sidebar-nav">
+        <a href="/professor/dashboard" class="nav-item <%= active === 'dashboard' ? 'active' : '' %>">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/professor/assignments" class="nav-item <%= active === 'assignments' ? 'active' : '' %>">
+            <i class="fas fa-file-alt"></i>
+            <span>Assignments</span>
+        </a>
+
+        <a href="/professor/profile" class="nav-item <%= active === 'profile' ? 'active' : '' %>">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+
+        <!-- Logout Button Inside Nav -->
+        <a href="/auth/logout" class="logout-button">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </nav>
+</aside>

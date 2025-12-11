@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/src/css/admin-dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+<div class="mobile-header">
+<button id="menuToggle">☰</button>
+<h2>Admin Panel</h2>
+</div>
+
+<%- include("../partials/admin-sidebar") %>
+
+<main class="main">
+
+  <section class="welcome pointer-glow">
+    <div class="welcome-inner">
+      <h1>Welcome, <%= admin.name %> 👋</h1>
+      <p>Your system overview is shown below.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">📊 System Statistics Overview</h2>
+
+  <div class="dashboard-grid">
+    <div class="stat-card pointer-glow">
+      <div class="stat-title">Total Departments</div>
+      <div class="stat-value"><%= totalDepartments %></div>
+    </div>
+    <div class="stat-card pointer-glow">
+      <div class="stat-title">Total Students</div>
+      <div class="stat-value"><%= totalStudents %></div>
+    </div>
+    <div class="stat-card pointer-glow">
+      <div class="stat-title">Total Professors</div>
+      <div class="stat-value"><%= totalProfessors %></div>
+    </div>
+    <div class="stat-card pointer-glow">
+      <div class="stat-title">Total HODs</div>
+      <div class="stat-value"><%= totalHods %></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">📈 User Data Visualization</h2>
+
+  <div class="charts-grid">
+    <div class="chart-card pointer-glow">
+      <h3 class="chart-title">Role Distribution</h3>
+      <canvas id="roleChart"></canvas>
+    </div>
+    <div class="chart-card pointer-glow">
+      <h3 class="chart-title">User Counts</h3>
+      <canvas id="userBarChart"></canvas>
+    </div>
+  </div>
+
+  <h2 class="section-title">🕒 Recent Users</h2>
+
+  <div class="table-wrap pointer-glow">
+    <table class="dept-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (recentUsers.length > 0) { %>
+          <% recentUsers.forEach(u => { %>
+            <tr>
+              <td><%= u.name %></td>
+              <td><%= u.email %></td>
+              <td><span class="role-badge badge-<%= u.role %>"><%= u.role %></span></td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="3" class="no-data">No recent users.</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<script>
+  new Chart(document.getElementById("roleChart"), {
+    type: "doughnut",
+    data: {
+      labels: ["Admin", "HOD", "Professor", "Student"],
+      datasets: [{
+        data: [
+          <%= totalAdmins %>,
+          <%= totalHods %>,
+          <%= totalProfessors %>,
+          <%= totalStudents %>
+        ],
+        backgroundColor: ["#3D5AFE", "#FF9800", "#00C897", "#FF5252"]
+      }]
+    },
+    options: {
+      circumference: 180,
+      rotation: -90,
+      cutout: "55%",
+      maintainAspectRatio: false
+    }
+  });
+
+  new Chart(document.getElementById("userBarChart"), {
+    type: "bar",
+    data: {
+      labels: ["Admin", "HOD", "Professor", "Student"],
+      datasets: [{
+        label: "Users",
+        data: [
+          <%= totalAdmins %>,
+          <%= totalHods %>,
+          <%= totalProfessors %>,
+          <%= totalStudents %>
+        ],
+        backgroundColor: "#4A6CF7"
+      }]
+    },
+    options: {
+      maintainAspectRatio: false
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | University Assignment Approval System</title>
+
+    <link rel="stylesheet" href="/src/css/login.css">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    
+    <div class="login-container">
+        
+        <div class="auth-image-side">
+            <div class="illustration-placeholder">
+                <svg viewBox="0 0 24 24" width="90" height="90" fill="none" stroke="#3f51b5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L1 7l11 5 11-5-11-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <h3>Knowledge Hub Login</h3>
+                <p>Access your assignments, grades, and academic resources.</p>
+            </div>
+        </div>
+
+        <div class="auth-box">
+
+            <h1 class="auth-project">University Assignment Approval System</h1>
+            <p class="auth-subtext">Sign in to continue</p>
+
+            <div class="auth-divider"></div>
+
+            <h2 class="auth-title">Login</h2>
+
+           <form action="/auth/login" method="POST" autocomplete="off" class="form-wrapper"> 
+
+
+                <label>EMAIL</label>
+                <input type="email" name="email" placeholder="Enter email" required>
+
+                <label>PASSWORD</label>
+                <div class="pass-row">
+                    <input type="password" id="pass" name="password" placeholder="Enter password" required>
+                    <span class="show-btn" onclick="togglePass()">Show</span>
+                </div>
+
+                <div class="forgot-wrapper">
+                    <a href="/auth/forgot" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="auth-btn">LOGIN</button>
+
+                <% if (error) { %>
+                    <p class="auth-error"><%= error %></p>
+                <% } %>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+function togglePass() {
+    let p = document.getElementById("pass");
+    let btn = document.querySelector(".show-btn");
+    
+    if (p.type === "password") {
+        p.type = "text";
+        btn.textContent = "Hide";
+    } else {
+        p.type = "password";
+        btn.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

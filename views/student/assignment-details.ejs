@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment Details</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/src/css/student-dashboard.css">
+    <link rel="stylesheet" href="/src/css/student-details.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="layout" id="appLayout">
+
+    <%- include('../partials/sidebar', { active: 'assignments' }) %>
+
+    <main class="main-container" id="mainContainer">
+
+       <div class="top-bar">
+    <button id="menuToggle" class="mobile-menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="top-right">
+        <button id="themeToggle" class="icon-btn">
+            <i class="fas fa-sun"></i>
+        </button>
+
+        <a href="/student/profile" class="profile-box">
+            <% if (user.profilePhoto) { %>
+                <img src="/uploads/profiles/<%= user.profilePhoto %>" 
+                     alt="<%= user.name %>" 
+                     class="profile-avatar" />
+            <% } else { %>
+                <i class="fas fa-user-circle"></i>
+            <% } %>
+            <span><%= user.name %></span>
+        </a>
+    </div>
+</div>
+
+
+        <!-- Page Header -->
+        <div class="page-header-details">
+            <div class="header-top">
+                <a href="/student/assignments" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Assignments
+                </a>
+                
+                <span class="status-badge <%= assignment.status.toLowerCase() %>">
+                    <i class="fas fa-circle"></i>
+                    <%= assignment.status %>
+                </span>
+            </div>
+            
+            <h1 class="page-title-large">
+                <i class="fas fa-file-alt"></i>
+                <%= assignment.title %>
+            </h1>
+            
+            <p class="page-subtitle">Uploaded on <%= assignment.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></p>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="details-grid">
+            
+            <!-- Left Column: Main Info -->
+            <div class="details-main">
+                
+                <div class="info-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        Assignment Information
+                    </h3>
+                    
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-align-left"></i>
+                            Description
+                        </span>
+                        <span class="info-value"><%= assignment.description || "No description provided" %></span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-folder"></i>
+                            Category
+                        </span>
+                        <span class="info-value"><%= assignment.category %></span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-user-tie"></i>
+                            Reviewer
+                        </span>
+                        <span class="info-value">
+                            <% if (assignment.reviewer) { %>
+                                <%= assignment.reviewer.name %>
+                            <% } else { %>
+                                <span class="pending-text">— Pending Assignment —</span>
+                            <% } %>
+                        </span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <span class="info-label">
+                            <i class="fas fa-clock"></i>
+                            Status
+                        </span>
+                        <span class="info-value">
+                            <span class="status-pill <%= assignment.status.toLowerCase() %>">
+                                <%= assignment.status %>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="info-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-history"></i>
+                        Approval History
+                    </h3>
+                    
+                    <% if (assignment.history.length === 0) { %>
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No history available yet</p>
+                        </div>
+                    <% } else { %>
+                        <div class="timeline">
+                            <% assignment.history.forEach((step, index) => { %>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-header">
+                                        <strong><%= step.action %></strong>
+                                        <span class="timeline-date">
+                                            <i class="fas fa-calendar"></i>
+                                            <%= step.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %>
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="timeline-user">
+                                        <i class="fas fa-user"></i>
+                                        <%= step.reviewer ? step.reviewer.name : "System" %>
+                                    </p>
+                                    
+                                    <% if (step.remark) { %>
+                                        <div class="timeline-remark">
+                                            <i class="fas fa-quote-left"></i>
+                                            <%= step.remark %>
+                                        </div>
+                                    <% } %>
+                                </div>
+                            </div>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Actions -->
+            <div class="details-sidebar">
+                
+                <div class="action-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-file-pdf"></i>
+                        Document Actions
+                    </h3>
+                    
+                    <div class="action-buttons">
+                        <a href="/student/view-pdf/<%= assignment.fileUrl %>" target="_blank" class="btn btn-view">
+                            <i class="fas fa-eye"></i>
+                            View PDF
+                        </a>
+                        
+                        <a href="/student/assignments/<%= assignment._id %>/download" class="btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="stats-mini-card">
+                    <div class="stat-mini-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div>
+                            <span class="stat-label">Uploaded</span>
+                            <span class="stat-value"><%= assignment.createdAt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-mini-item">
+                        <i class="fas fa-tag"></i>
+                        <div>
+                            <span class="stat-label">Category</span>
+                            <span class="stat-value"><%= assignment.category %></span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-mini-item">
+                        <i class="fas fa-flag"></i>
+                        <div>
+                            <span class="stat-label">Status</span>
+                            <span class="stat-value"><%= assignment.status %></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuBtn = document.getElementById("menuToggle");
+    const layout = document.getElementById("appLayout");
+    const mainContainer = document.getElementById("mainContainer");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Mobile Menu Toggle
+    if (menuBtn && sidebar) {
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle("active");
+            layout.classList.toggle("menu-open");
+        });
+    }
+
+    // Close Sidebar when clicking outside
+    if (mainContainer && sidebar) {
+        mainContainer.addEventListener("click", () => {
+            if (sidebar.classList.contains("active")) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    if (layout && sidebar) {
+        layout.addEventListener("click", (e) => {
+            if (
+                sidebar.classList.contains("active") && 
+                !sidebar.contains(e.target) && 
+                !menuBtn.contains(e.target)
+            ) {
+                sidebar.classList.remove("active");
+                layout.classList.remove("menu-open");
+            }
+        });
+    }
+
+    if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+            e.stopPropagation();
+        });
+    }
+
+    // Dark Mode Toggle
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDarkMode = document.body.classList.contains("dark-mode");
+            themeToggle.innerHTML = isDarkMode 
+                ? '<i class="fas fa-moon"></i>' 
+                : '<i class="fas fa-sun"></i>';
+        });
+    }
+
+    // ESC key to close sidebar
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar && sidebar.classList.contains("active")) {
+            sidebar.classList.remove("active");
+            layout.classList.remove("menu-open");
+        }
+    });
+</script>
+
+</body>
+</html>
