@@ -1,7 +1,7 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
-const Otp = require("../models/otp");
+const Otp = require("../models/Otp");
 
 // ✅ CORRECT IMPORT (fixes sendOtpEmail is not a function)
 const { sendOtpEmail } = require("../config/nodemailer");
